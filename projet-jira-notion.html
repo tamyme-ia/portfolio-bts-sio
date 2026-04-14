@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sync Jira → Notion - Portfolio BTS SIO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+
+        /* LED Line Effect - Centered - Background */
+        .led-line {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, transparent 0%, rgba(168, 85, 247, 0.5) 10%, rgba(168, 85, 247, 0.9) 30%, rgba(192, 132, 252, 1) 50%, rgba(168, 85, 247, 0.9) 70%, rgba(168, 85, 247, 0.5) 90%, transparent 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .led-line::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 0;
+            bottom: 0;
+            width: 33px;
+            background: linear-gradient(180deg, transparent 0%, rgba(168, 85, 247, 0.15) 10%, rgba(168, 85, 247, 0.4) 30%, rgba(192, 132, 252, 0.6) 50%, rgba(168, 85, 247, 0.4) 70%, rgba(168, 85, 247, 0.15) 90%, transparent 100%);
+            filter: blur(12px);
+        }
+        .led-line::after {
+            content: '';
+            position: absolute;
+            left: -50px;
+            top: 0;
+            bottom: 0;
+            width: 103px;
+            background: linear-gradient(180deg, transparent 0%, rgba(168, 85, 247, 0.08) 15%, rgba(168, 85, 247, 0.2) 40%, rgba(192, 132, 252, 0.25) 50%, rgba(168, 85, 247, 0.2) 60%, rgba(168, 85, 247, 0.08) 85%, transparent 100%);
+            filter: blur(30px);
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+        .glass-card-highlight {
+            background: rgba(168, 85, 247, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        /* Background Gradient */
+        .bg-gradient-radial {
+            background: radial-gradient(ellipse at 50% 0%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+                        radial-gradient(ellipse at 20% 80%, rgba(192, 132, 252, 0.08) 0%, transparent 40%);
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 bg-gradient-radial text-white min-h-screen">
+
+    <!-- LED Line -->
+    <div class="led-line hidden lg:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-white font-semibold text-lg hover:opacity-80 transition-opacity">
+                <div class="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center text-sm font-bold">T</div>
+                Portfolio
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm">
+                <a href="index.html#about" class="text-zinc-400 hover:text-white transition-colors">Profil</a>
+                <a href="index.html#skills" class="text-zinc-400 hover:text-white transition-colors">Compétences</a>
+                <a href="index.html#stages" class="text-zinc-400 hover:text-white transition-colors">Stages</a>
+                <a href="index.html#projects" class="text-white">Projets</a>
+                <a href="index.html#veille" class="text-zinc-400 hover:text-white transition-colors">Veille</a>
+            </div>
+            <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs font-medium border border-purple-500/30">Stage Baoba</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-28 pb-20 px-6">
+        <div class="max-w-4xl mx-auto">
+
+            <!-- Hero -->
+            <section class="mb-10 animate-fade-in">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-16 h-16 bg-purple-600 rounded-2xl flex items-center justify-center">
+                        <iconify-icon icon="lucide:git-merge" width="32" class="text-white"></iconify-icon>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold text-white">Sync Jira → Notion</h1>
+                        <p class="text-zinc-400">Synchronisation automatique des tickets</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs border border-purple-500/30">n8n</span>
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs border border-purple-500/30">API Jira</span>
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs border border-purple-500/30">API Notion</span>
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs border border-purple-500/30">OpenAI</span>
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs border border-purple-500/30">Webhooks</span>
+                </div>
+            </section>
+
+            <!-- Contexte -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="lucide:info" width="20" class="text-purple-400"></iconify-icon>
+                    </div>
+                    Contexte
+                </h2>
+                <p class="text-zinc-300 leading-relaxed">
+                    Chez <strong class="text-white">Baoba</strong>, l'équipe utilisait Jira pour la gestion de projet technique et Notion pour la documentation et le suivi business. Le problème : les informations n'étaient pas synchronisées, créant des doublons et des pertes de temps. J'ai développé une solution de synchronisation bidirectionnelle automatique.
+                </p>
+            </section>
+
+            <!-- Workflow -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in" style="animation-delay: 0.1s;">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="simple-icons:jira" width="18" class="text-purple-400"></iconify-icon>
+                    </div>
+                    <iconify-icon icon="lucide:arrow-right" width="16" class="text-zinc-500"></iconify-icon>
+                    <div class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center border border-white/10">
+                        <iconify-icon icon="simple-icons:notion" width="18" class="text-white"></iconify-icon>
+                    </div>
+                    Workflow de synchronisation
+                </h2>
+                <div class="mb-6">
+                    <img src="images/jira-notion.png" alt="Workflow Jira Notion Sync n8n" class="w-full rounded-lg border border-white/10">
+                </div>
+
+                <h3 class="font-medium text-white mb-4">Deux approches implémentées</h3>
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="glass-card-highlight rounded-xl p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <iconify-icon icon="lucide:brain" width="20" class="text-purple-400"></iconify-icon>
+                            <strong class="text-white">Mode IA (actif)</strong>
+                        </div>
+                        <ul class="space-y-2 text-sm text-zinc-400">
+                            <li class="flex gap-2"><iconify-icon icon="lucide:check" width="14" class="text-emerald-400 mt-1"></iconify-icon>AI Agent analyse le ticket Jira</li>
+                            <li class="flex gap-2"><iconify-icon icon="lucide:check" width="14" class="text-emerald-400 mt-1"></iconify-icon>Recherche pages Notion existantes</li>
+                            <li class="flex gap-2"><iconify-icon icon="lucide:check" width="14" class="text-emerald-400 mt-1"></iconify-icon>Crée ou met à jour intelligemment</li>
+                            <li class="flex gap-2"><iconify-icon icon="lucide:check" width="14" class="text-emerald-400 mt-1"></iconify-icon>Formatage enrichi automatique</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card rounded-xl p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <iconify-icon icon="lucide:zap" width="20" class="text-yellow-500"></iconify-icon>
+                            <strong class="text-white">Mode Direct (backup)</strong>
+                        </div>
+                        <ul class="space-y-2 text-sm text-zinc-400">
+                            <li class="flex gap-2"><iconify-icon icon="lucide:check" width="14" class="text-zinc-500 mt-1"></iconify-icon>Mapping champs direct</li>
+                            <li class="flex gap-2"><iconify-icon icon="lucide:check" width="14" class="text-zinc-500 mt-1"></iconify-icon>Data Cleaner & Mapper</li>
+                            <li class="flex gap-2"><iconify-icon icon="lucide:check" width="14" class="text-zinc-500 mt-1"></iconify-icon>Vérification existence page</li>
+                            <li class="flex gap-2"><iconify-icon icon="lucide:check" width="14" class="text-zinc-500 mt-1"></iconify-icon>Create ou Update conditionnel</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flux détaillé -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in" style="animation-delay: 0.2s;">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="lucide:workflow" width="20" class="text-purple-400"></iconify-icon>
+                    </div>
+                    Flux détaillé
+                </h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-medium text-white mb-4 flex items-center gap-2">
+                            <iconify-icon icon="lucide:plus-circle" width="18" class="text-emerald-400"></iconify-icon>
+                            Création de ticket
+                        </h3>
+                        <ol class="space-y-3 text-zinc-400 text-sm">
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-xs flex items-center justify-center flex-shrink-0">1</span>
+                                <span><strong class="text-white">Trigger Jira</strong> — "On issue created" détecte le nouveau ticket</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-xs flex items-center justify-center flex-shrink-0">2</span>
+                                <span><strong class="text-white">AI Agent</strong> — Analyse le contenu avec OpenAI</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-full bg-zinc-500/20 text-zinc-400 text-xs flex items-center justify-center flex-shrink-0">3</span>
+                                <span><strong class="text-white">Tool: Get pages</strong> — Vérifie les doublons Notion</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 text-xs flex items-center justify-center flex-shrink-0">4</span>
+                                <span><strong class="text-white">Create page</strong> — Crée la page Notion formatée</span>
+                            </li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-white mb-4 flex items-center gap-2">
+                            <iconify-icon icon="lucide:edit" width="18" class="text-yellow-500"></iconify-icon>
+                            Mise à jour de ticket
+                        </h3>
+                        <ol class="space-y-3 text-zinc-400 text-sm">
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-xs flex items-center justify-center flex-shrink-0">1</span>
+                                <span><strong class="text-white">Trigger Jira</strong> — "On issue updated" détecte la modification</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-xs flex items-center justify-center flex-shrink-0">2</span>
+                                <span><strong class="text-white">AI Agent</strong> — Identifie les changements pertinents</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-full bg-zinc-500/20 text-zinc-400 text-xs flex items-center justify-center flex-shrink-0">3</span>
+                                <span><strong class="text-white">Tool: Get pages</strong> — Localise la page Notion liée</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-full bg-yellow-500/20 text-yellow-400 text-xs flex items-center justify-center flex-shrink-0">4</span>
+                                <span><strong class="text-white">Update page</strong> — Met à jour uniquement les champs modifiés</span>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mapping -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in" style="animation-delay: 0.3s;">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="lucide:table" width="20" class="text-purple-400"></iconify-icon>
+                    </div>
+                    Mapping des champs
+                </h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-white/10">
+                                <th class="text-left py-3 px-4 text-zinc-400 font-medium">Jira</th>
+                                <th class="text-center py-3 px-4 text-zinc-500">→</th>
+                                <th class="text-left py-3 px-4 text-zinc-400 font-medium">Notion</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-zinc-300">
+                            <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                <td class="py-3 px-4"><code class="text-purple-400 font-mono">summary</code></td>
+                                <td class="text-center py-3 px-4">→</td>
+                                <td class="py-3 px-4"><code class="text-violet-400 font-mono">Title</code></td>
+                            </tr>
+                            <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                <td class="py-3 px-4"><code class="text-purple-400 font-mono">description</code></td>
+                                <td class="text-center py-3 px-4">→</td>
+                                <td class="py-3 px-4"><code class="text-violet-400 font-mono">Content (blocks)</code></td>
+                            </tr>
+                            <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                <td class="py-3 px-4"><code class="text-purple-400 font-mono">status</code></td>
+                                <td class="text-center py-3 px-4">→</td>
+                                <td class="py-3 px-4"><code class="text-violet-400 font-mono">Status (select)</code></td>
+                            </tr>
+                            <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                <td class="py-3 px-4"><code class="text-purple-400 font-mono">assignee</code></td>
+                                <td class="text-center py-3 px-4">→</td>
+                                <td class="py-3 px-4"><code class="text-violet-400 font-mono">Assigné (person)</code></td>
+                            </tr>
+                            <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                <td class="py-3 px-4"><code class="text-purple-400 font-mono">priority</code></td>
+                                <td class="text-center py-3 px-4">→</td>
+                                <td class="py-3 px-4"><code class="text-violet-400 font-mono">Priorité (select)</code></td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="py-3 px-4"><code class="text-purple-400 font-mono">key</code></td>
+                                <td class="text-center py-3 px-4">→</td>
+                                <td class="py-3 px-4"><code class="text-violet-400 font-mono">Jira Key (text)</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Résultats -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in" style="animation-delay: 0.4s;">
+                <h2 class="text-xl font-semibold mb-6 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-emerald-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="lucide:bar-chart-3" width="20" class="text-emerald-400"></iconify-icon>
+                    </div>
+                    Résultats
+                </h2>
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    <div class="glass-card rounded-xl p-6">
+                        <div class="text-4xl font-bold text-purple-400 mb-2">100%</div>
+                        <div class="text-sm text-zinc-400">Tickets synchronisés</div>
+                    </div>
+                    <div class="glass-card rounded-xl p-6">
+                        <div class="text-4xl font-bold text-violet-400 mb-2">&lt;5s</div>
+                        <div class="text-sm text-zinc-400">Délai de sync</div>
+                    </div>
+                    <div class="glass-card rounded-xl p-6">
+                        <div class="text-4xl font-bold text-emerald-400 mb-2">0</div>
+                        <div class="text-sm text-zinc-400">Saisie manuelle</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compétences -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in" style="animation-delay: 0.5s;">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="lucide:award" width="20" class="text-purple-400"></iconify-icon>
+                    </div>
+                    Compétences mobilisées
+                </h2>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-4 py-2 rounded-full text-sm bg-purple-500/20 border border-purple-500/30 text-purple-300">C1 — Gérer le patrimoine informatique</span>
+                    <span class="px-4 py-2 rounded-full text-sm bg-purple-500/20 border border-purple-500/30 text-purple-300">C5 — Mettre à disposition un service</span>
+                </div>
+            </section>
+
+            <!-- Back button -->
+            <div class="text-center animate-fade-in" style="animation-delay: 0.6s;">
+                <a href="index.html#projects" class="inline-flex items-center gap-2 px-6 py-3 glass-card hover:bg-white/5 rounded-lg text-white transition-colors">
+                    <iconify-icon icon="lucide:arrow-left" width="18"></iconify-icon>
+                    Retour aux projets
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-white/5">
+        <div class="max-w-4xl mx-auto text-center text-zinc-500 text-sm">
+            Portfolio BTS SIO SLAM — Tamyme KHERRADJ — Session 2026
+        </div>
+    </footer>
+
+</body>
+</html>

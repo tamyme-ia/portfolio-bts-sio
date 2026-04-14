@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Events - PPE3 - Portfolio BTS SIO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+
+        /* LED Line Effect - Centered - Background */
+        .led-line {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg,
+                transparent 0%,
+                rgba(168, 85, 247, 0.5) 10%,
+                rgba(168, 85, 247, 0.9) 30%,
+                rgba(192, 132, 252, 1) 50%,
+                rgba(168, 85, 247, 0.9) 70%,
+                rgba(168, 85, 247, 0.5) 90%,
+                transparent 100%
+            );
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .led-line::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 0;
+            bottom: 0;
+            width: 33px;
+            background: linear-gradient(180deg,
+                transparent 0%,
+                rgba(168, 85, 247, 0.15) 10%,
+                rgba(168, 85, 247, 0.4) 30%,
+                rgba(192, 132, 252, 0.6) 50%,
+                rgba(168, 85, 247, 0.4) 70%,
+                rgba(168, 85, 247, 0.15) 90%,
+                transparent 100%
+            );
+            filter: blur(12px);
+        }
+
+        .led-line::after {
+            content: '';
+            position: absolute;
+            left: -50px;
+            top: 0;
+            bottom: 0;
+            width: 103px;
+            background: linear-gradient(180deg,
+                transparent 0%,
+                rgba(168, 85, 247, 0.08) 15%,
+                rgba(168, 85, 247, 0.2) 40%,
+                rgba(192, 132, 252, 0.25) 50%,
+                rgba(168, 85, 247, 0.2) 60%,
+                rgba(168, 85, 247, 0.08) 85%,
+                transparent 100%
+            );
+            filter: blur(30px);
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        .glass-card-highlight {
+            background: rgba(168, 85, 247, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        /* Background Gradient */
+        .bg-gradient-radial {
+            background: radial-gradient(ellipse at 50% 0%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+                        radial-gradient(ellipse at 20% 80%, rgba(192, 132, 252, 0.08) 0%, transparent 40%);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in { animation: fadeIn 0.6s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen bg-gradient-radial">
+
+    <!-- LED Line -->
+    <div class="led-line hidden lg:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 hover:text-purple-400 transition-colors">
+                <iconify-icon icon="lucide:arrow-left" width="20"></iconify-icon>
+                <span class="text-xl font-semibold bg-gradient-to-r from-purple-400 to-violet-400 bg-clip-text text-transparent">Portfolio</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm text-zinc-400">
+                <a href="index.html#stages" class="hover:text-purple-400 transition-colors">Stages</a>
+                <a href="index.html#projects" class="text-purple-400">Projets</a>
+                <a href="index.html#veille" class="hover:text-purple-400 transition-colors">Veille</a>
+            </div>
+            <span class="px-3 py-1.5 bg-purple-500/20 text-purple-300 rounded-full text-xs font-medium">PPE3 — Lycee</span>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <main class="pt-28 pb-16 px-6">
+        <div class="max-w-5xl mx-auto">
+
+            <!-- Header -->
+            <div class="mb-12 animate-in">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-600 to-violet-600 rounded-2xl flex items-center justify-center shadow-lg shadow-purple-500/25">
+                        <iconify-icon icon="lucide:calendar-days" width="32" class="text-white"></iconify-icon>
+                    </div>
+                    <div>
+                        <h1 class="text-4xl font-bold">City Events</h1>
+                        <p class="text-zinc-400">Application web de gestion d'evenements</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-zinc-300">Symfony</span>
+                    <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-zinc-300">Bootstrap</span>
+                    <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-zinc-300">MySQL</span>
+                    <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-zinc-300">PHP</span>
+                    <span class="px-3 py-1 bg-white/5 rounded-full text-sm text-zinc-300">Git/GitHub</span>
+                </div>
+            </div>
+
+            <!-- Info cards -->
+            <div class="grid md:grid-cols-3 gap-4 mb-8">
+                <div class="glass-card rounded-xl p-5">
+                    <div class="text-zinc-500 text-sm mb-1">Periode</div>
+                    <div class="font-medium">10/12/2025 → 10/04/2026</div>
+                </div>
+                <div class="glass-card rounded-xl p-5">
+                    <div class="text-zinc-500 text-sm mb-1">Lieu</div>
+                    <div class="font-medium">Lycee Jean Vilar</div>
+                </div>
+                <div class="glass-card rounded-xl p-5">
+                    <div class="text-zinc-500 text-sm mb-1">Modalite</div>
+                    <div class="font-medium flex items-center gap-2">
+                        <iconify-icon icon="lucide:users" width="16" class="text-purple-400"></iconify-icon>
+                        En equipe
+                    </div>
+                </div>
+            </div>
+
+            <!-- Context -->
+            <section class="glass-card-highlight rounded-2xl p-8 mb-8">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <iconify-icon icon="lucide:info" width="20" class="text-purple-400"></iconify-icon>
+                    Contexte du projet
+                </h2>
+                <p class="text-zinc-300 leading-relaxed mb-4">
+                    <strong class="text-white">City Events</strong> est une application web permettant aux utilisateurs de decouvrir, creer et participer a des evenements pres de chez eux. Le projet a ete realise dans le cadre du PPE3 (Projet Personnel Encadre) du BTS SIO.
+                </p>
+                <p class="text-zinc-300 leading-relaxed">
+                    L'application propose une interface intuitive pour naviguer parmi differentes categories d'evenements (Science, Musique, Technologie, Art, Sport, Culture, Gastronomie) et filtrer par ville.
+                </p>
+            </section>
+
+            <!-- Screenshots -->
+            <section class="glass-card rounded-2xl p-8 mb-8">
+                <h2 class="text-xl font-semibold mb-6 flex items-center gap-3">
+                    <iconify-icon icon="lucide:image" width="20" class="text-purple-400"></iconify-icon>
+                    Captures d'ecran
+                </h2>
+                <div class="mb-6">
+                    <img src="images/city-event-1.png" alt="City Events - Page d'accueil" class="w-full rounded-xl border border-white/10">
+                    <p class="text-center text-sm text-zinc-500 mt-2">Page d'accueil avec les categories d'evenements</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <img src="images/city-event-2.png" alt="Inscription" class="w-full rounded-xl border border-white/10 hover:border-purple-500/30 transition-colors">
+                        <p class="text-center text-sm text-zinc-500 mt-2">Formulaire d'inscription</p>
+                    </div>
+                    <div>
+                        <img src="images/city-event-3.png" alt="Profil utilisateur" class="w-full rounded-xl border border-white/10 hover:border-purple-500/30 transition-colors">
+                        <p class="text-center text-sm text-zinc-500 mt-2">Page profil utilisateur</p>
+                    </div>
+                    <div>
+                        <img src="images/city-event-4.png" alt="Creation evenement" class="w-full rounded-xl border border-white/10 hover:border-purple-500/30 transition-colors">
+                        <p class="text-center text-sm text-zinc-500 mt-2">Formulaire de creation d'evenement</p>
+                    </div>
+                    <div>
+                        <img src="images/city-event-5.png" alt="Liste evenements" class="w-full rounded-xl border border-white/10 hover:border-purple-500/30 transition-colors">
+                        <p class="text-center text-sm text-zinc-500 mt-2">Liste des prochains evenements</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section class="glass-card rounded-2xl p-8 mb-8">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <iconify-icon icon="lucide:list-checks" width="20" class="text-purple-400"></iconify-icon>
+                    Fonctionnalites developpees
+                </h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <ul class="space-y-3 text-zinc-300">
+                        <li class="flex gap-3">
+                            <iconify-icon icon="lucide:check-circle" width="20" class="text-emerald-400 flex-shrink-0 mt-0.5"></iconify-icon>
+                            <span><strong class="text-white">Authentification</strong> — Inscription et connexion securisees</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <iconify-icon icon="lucide:check-circle" width="20" class="text-emerald-400 flex-shrink-0 mt-0.5"></iconify-icon>
+                            <span><strong class="text-white">Gestion de profil</strong> — Modifier ses informations, changer de mot de passe</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <iconify-icon icon="lucide:check-circle" width="20" class="text-emerald-400 flex-shrink-0 mt-0.5"></iconify-icon>
+                            <span><strong class="text-white">Creation d'evenements</strong> — Titre, description, categorie, date, lieu</span>
+                        </li>
+                    </ul>
+                    <ul class="space-y-3 text-zinc-300">
+                        <li class="flex gap-3">
+                            <iconify-icon icon="lucide:check-circle" width="20" class="text-emerald-400 flex-shrink-0 mt-0.5"></iconify-icon>
+                            <span><strong class="text-white">Participation</strong> — S'inscrire aux evenements</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <iconify-icon icon="lucide:check-circle" width="20" class="text-emerald-400 flex-shrink-0 mt-0.5"></iconify-icon>
+                            <span><strong class="text-white">Filtres et recherche</strong> — Par ville et par categorie</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <iconify-icon icon="lucide:check-circle" width="20" class="text-emerald-400 flex-shrink-0 mt-0.5"></iconify-icon>
+                            <span><strong class="text-white">Administration</strong> — Interface admin avec CRUD complet</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Technical stack -->
+            <section class="glass-card rounded-2xl p-8 mb-8">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <iconify-icon icon="lucide:wrench" width="20" class="text-purple-400"></iconify-icon>
+                    Stack technique
+                </h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="glass-card rounded-xl p-5">
+                        <h3 class="font-medium text-white mb-3 flex items-center gap-2">
+                            <iconify-icon icon="lucide:code" width="16" class="text-purple-400"></iconify-icon>
+                            Backend
+                        </h3>
+                        <ul class="space-y-2 text-sm text-zinc-400">
+                            <li>PHP 8.x</li>
+                            <li>Framework Symfony</li>
+                            <li>MySQL (HeidiSQL)</li>
+                            <li>Laragon (environnement local)</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <h3 class="font-medium text-white mb-3 flex items-center gap-2">
+                            <iconify-icon icon="lucide:palette" width="16" class="text-purple-400"></iconify-icon>
+                            Frontend
+                        </h3>
+                        <ul class="space-y-2 text-sm text-zinc-400">
+                            <li>Bootstrap 5</li>
+                            <li>Twig (templates)</li>
+                            <li>HTML/CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card rounded-xl p-5">
+                        <h3 class="font-medium text-white mb-3 flex items-center gap-2">
+                            <iconify-icon icon="lucide:git-branch" width="16" class="text-purple-400"></iconify-icon>
+                            Outils
+                        </h3>
+                        <ul class="space-y-2 text-sm text-zinc-400">
+                            <li>Git & GitHub</li>
+                            <li>VS Code / PHPStorm</li>
+                            <li>Looping (MCD/MLD)</li>
+                            <li>Firefox (tests)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- My role -->
+            <section class="glass-card rounded-2xl p-8 mb-8">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <iconify-icon icon="lucide:user" width="20" class="text-purple-400"></iconify-icon>
+                    Mon role dans l'equipe
+                </h2>
+                <ul class="space-y-4 text-zinc-300">
+                    <li class="flex gap-4">
+                        <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <iconify-icon icon="lucide:code-2" width="18" class="text-purple-400"></iconify-icon>
+                        </div>
+                        <span><strong class="text-white">Developpement backend</strong> — Controleurs Symfony, entites, repositories</span>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <iconify-icon icon="lucide:bug" width="18" class="text-red-400"></iconify-icon>
+                        </div>
+                        <span><strong class="text-white">Correction de bugs</strong> — Identification et resolution des dysfonctionnements</span>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <iconify-icon icon="lucide:test-tube" width="18" class="text-emerald-400"></iconify-icon>
+                        </div>
+                        <span><strong class="text-white">Tests fonctionnels</strong> — Validation du bon fonctionnement des features</span>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <iconify-icon icon="lucide:palette" width="18" class="text-purple-400"></iconify-icon>
+                        </div>
+                        <span><strong class="text-white">Integration Bootstrap</strong> — Mise en page responsive et composants UI</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Access -->
+            <section class="glass-card rounded-2xl p-8 mb-8">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <iconify-icon icon="lucide:link" width="20" class="text-purple-400"></iconify-icon>
+                    Acces au projet
+                </h2>
+                <div class="space-y-4">
+                    <a href="https://github.com/btssiojvpromo2025-2026/ppe3-city-event" target="_blank" class="flex items-center gap-4 p-4 glass-card rounded-xl hover:bg-white/5 transition-colors">
+                        <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
+                            <iconify-icon icon="mdi:github" width="20" class="text-white"></iconify-icon>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-medium text-white">Repository GitHub</div>
+                            <div class="text-sm text-zinc-500">github.com/btssiojvpromo2025-2026/ppe3-city-event</div>
+                        </div>
+                        <iconify-icon icon="lucide:external-link" width="16" class="text-zinc-500"></iconify-icon>
+                    </a>
+                    <div class="glass-card rounded-xl p-4">
+                        <div class="font-medium text-white mb-2">Interface Admin</div>
+                        <div class="text-sm text-zinc-400 space-y-1">
+                            <div><strong class="text-zinc-300">Email :</strong> admin@gmail.com</div>
+                            <div><strong class="text-zinc-300">Mot de passe :</strong> Admin123!</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Competences -->
+            <section class="glass-card-highlight rounded-2xl p-8 mb-8">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <iconify-icon icon="lucide:award" width="20" class="text-purple-400"></iconify-icon>
+                    Competences mobilisees
+                </h2>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-4 py-2 bg-purple-500/20 text-purple-300 rounded-full text-sm">C4 — Travailler en mode projet</span>
+                    <span class="px-4 py-2 bg-purple-500/20 text-purple-300 rounded-full text-sm">C5 — Mettre a disposition un service</span>
+                    <span class="px-4 py-2 bg-purple-500/20 text-purple-300 rounded-full text-sm">C6 — Developpement professionnel</span>
+                </div>
+            </section>
+
+            <!-- Back button -->
+            <div class="text-center">
+                <a href="index.html#projects" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 rounded-lg font-medium transition-all shadow-lg shadow-purple-500/25">
+                    <iconify-icon icon="lucide:arrow-left" width="18"></iconify-icon>
+                    Retour aux projets
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-white/5">
+        <div class="max-w-5xl mx-auto text-center text-sm text-zinc-500">
+            Portfolio BTS SIO SLAM — Tamyme KHERRADJ — Session 2026
+        </div>
+    </footer>
+
+</body>
+</html>

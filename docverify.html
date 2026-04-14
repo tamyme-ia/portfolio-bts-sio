@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HORIZON DocVerify AI — Supply Chain Document Verification</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #030504;
+    --bg2: #0a0f0f;
+    --card: #0e1616;
+    --card-hover: #131c1c;
+    --emerald: #10B981;
+    --emerald-dark: #064E3B;
+    --emerald-light: #34D399;
+    --white: #FFFFFF;
+    --gray-100: #F3F4F6;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-500: #6B7280;
+    --gray-700: #374151;
+    --red: #EF4444;
+    --red-bg: rgba(239,68,68,0.08);
+    --amber: #F59E0B;
+    --amber-bg: rgba(245,158,11,0.08);
+    --blue: #3B82F6;
+    --green-bg: rgba(16,185,129,0.08);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: var(--bg2);
+  }
+  .header .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .header .logo {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 18px; color: var(--bg);
+  }
+  .header .brand-text {
+    font-size: 20px; font-weight: 800; letter-spacing: 2px;
+  }
+  .header .brand-sub {
+    font-size: 12px; color: var(--gray-500); font-weight: 500;
+  }
+  .header .status {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--emerald);
+  }
+  .header .status .dot {
+    width: 8px; height: 8px; background: var(--emerald);
+    border-radius: 50%; animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ── MAIN ── */
+  .main { padding: 40px 48px; max-width: 1400px; margin: 0 auto; }
+
+  .page-title {
+    font-size: 32px; font-weight: 800; margin-bottom: 8px;
+  }
+  .page-sub {
+    font-size: 15px; color: var(--gray-400); margin-bottom: 40px;
+  }
+
+  /* ── UPLOAD AREA ── */
+  .upload-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .upload-card {
+    background: var(--card);
+    border: 2px dashed rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .upload-card:hover {
+    border-color: rgba(16,185,129,0.3);
+    background: var(--card-hover);
+  }
+  .upload-card.loaded {
+    border-color: var(--emerald);
+    border-style: solid;
+    background: rgba(16,185,129,0.04);
+  }
+  .upload-card .icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+  }
+  .upload-card .card-title {
+    font-size: 16px; font-weight: 700; margin-bottom: 6px;
+  }
+  .upload-card .card-desc {
+    font-size: 13px; color: var(--gray-400);
+  }
+  .upload-card .check-badge {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 28px; height: 28px;
+    background: var(--emerald);
+    border-radius: 50%;
+    display: none;
+    align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 900; color: var(--bg);
+  }
+  .upload-card.loaded .check-badge { display: flex; }
+  .upload-card .file-name {
+    display: none;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--emerald);
+    font-weight: 600;
+  }
+  .upload-card.loaded .file-name { display: block; }
+
+  /* ── ANALYZE BUTTON ── */
+  .analyze-area { text-align: center; margin-bottom: 48px; }
+  .btn-analyze {
+    background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+    color: var(--bg);
+    border: none;
+    padding: 16px 48px;
+    font-size: 16px;
+    font-weight: 800;
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .btn-analyze.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .btn-analyze.active:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(16,185,129,0.3);
+  }
+  .btn-analyze.running {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-section {
+    display: none;
+    margin-bottom: 40px;
+  }
+  .progress-section.visible { display: block; }
+  .progress-bar-container {
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+    height: 8px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--emerald), var(--emerald-light));
+    border-radius: 8px;
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+  .progress-steps {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .progress-step {
+    font-size: 13px;
+    color: var(--gray-500);
+    padding: 6px 14px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.3s;
+  }
+  .progress-step.active {
+    color: var(--emerald);
+    border-color: rgba(16,185,129,0.3);
+    background: rgba(16,185,129,0.06);
+  }
+  .progress-step.done {
+    color: var(--emerald);
+    border-color: var(--emerald);
+    background: rgba(16,185,129,0.1);
+  }
+  .progress-step.done::before { content: "✓ "; }
+
+  /* ── RESULTS ── */
+  .results-section { display: none; }
+  .results-section.visible { display: block; }
+
+  /* Summary cards */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .summary-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+  }
+  .summary-card .sc-value {
+    font-size: 36px; font-weight: 900; margin-bottom: 4px;
+  }
+  .summary-card .sc-label {
+    font-size: 13px; color: var(--gray-400); font-weight: 500;
+  }
+  .summary-card.critical .sc-value { color: var(--red); }
+  .summary-card.warning .sc-value { color: var(--amber); }
+  .summary-card.ok .sc-value { color: var(--emerald); }
+  .summary-card.info .sc-value { color: var(--blue); }
+
+  /* Anomaly list */
+  .anomalies-title {
+    font-size: 22px; font-weight: 800; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .anomaly-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+    border-left: 4px solid transparent;
+    animation: slideIn 0.4s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .anomaly-card.critical { border-left-color: var(--red); }
+  .anomaly-card.warning { border-left-color: var(--amber); }
+  .anomaly-card.info { border-left-color: var(--blue); }
+
+  .anomaly-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+  }
+  .anomaly-badge {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    padding: 4px 12px; border-radius: 6px;
+  }
+  .anomaly-card.critical .anomaly-badge {
+    background: var(--red-bg); color: var(--red);
+  }
+  .anomaly-card.warning .anomaly-badge {
+    background: var(--amber-bg); color: var(--amber);
+  }
+  .anomaly-card.info .anomaly-badge {
+    background: rgba(59,130,246,0.1); color: var(--blue);
+  }
+  .anomaly-title {
+    font-size: 17px; font-weight: 700;
+  }
+  .anomaly-body {
+    font-size: 14px; color: var(--gray-300); line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .anomaly-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .anomaly-detail {
+    background: rgba(255,255,255,0.02);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .anomaly-detail .ad-label {
+    font-size: 11px; color: var(--gray-500); font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px;
+  }
+  .anomaly-detail .ad-value {
+    font-size: 14px; font-weight: 600;
+  }
+  .anomaly-detail .ad-value.red { color: var(--red); }
+  .anomaly-detail .ad-value.amber { color: var(--amber); }
+  .anomaly-detail .ad-value.green { color: var(--emerald); }
+
+  /* ── MATCH TABLE ── */
+  .match-section { margin-top: 36px; }
+  .match-title {
+    font-size: 22px; font-weight: 800; margin-bottom: 20px;
+  }
+  .match-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .match-table th {
+    background: rgba(16,185,129,0.1);
+    text-align: left;
+    padding: 14px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--emerald);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .match-table td {
+    padding: 14px 20px;
+    font-size: 14px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  .match-table tr:hover td {
+    background: rgba(255,255,255,0.02);
+  }
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;
+  }
+  .status-badge.match {
+    background: var(--green-bg); color: var(--emerald);
+  }
+  .status-badge.mismatch {
+    background: var(--red-bg); color: var(--red);
+  }
+  .status-badge.warn {
+    background: var(--amber-bg); color: var(--amber);
+  }
+
+  /* ── REPORT ── */
+  .report-footer {
+    margin-top: 40px;
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .report-footer .rf-left .rf-title {
+    font-size: 16px; font-weight: 700; margin-bottom: 4px;
+  }
+  .report-footer .rf-left .rf-sub {
+    font-size: 13px; color: var(--gray-400);
+  }
+  .btn-export {
+    background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.3);
+    color: var(--emerald);
+    padding: 12px 28px;
+    font-size: 14px; font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-export:hover {
+    background: rgba(16,185,129,0.2);
+  }
+
+  /* ── TIME SAVED ── */
+  .time-saved {
+    margin-top: 24px;
+    text-align: center;
+    padding: 32px;
+    background: linear-gradient(135deg, rgba(16,185,129,0.06), rgba(16,185,129,0.02));
+    border: 1px solid rgba(16,185,129,0.15);
+    border-radius: 16px;
+  }
+  .time-saved .ts-big {
+    font-size: 48px; font-weight: 900; color: var(--emerald);
+  }
+  .time-saved .ts-label {
+    font-size: 16px; color: var(--gray-400); margin-top: 4px;
+  }
+  .time-saved .ts-detail {
+    font-size: 14px; color: var(--gray-500); margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="brand">
+    <div class="logo">H</div>
+    <div>
+      <div class="brand-text">HORIZON</div>
+      <div class="brand-sub">DocVerify AI — Supply Chain Intelligence</div>
+    </div>
+  </div>
+  <div class="status">
+    <div class="dot"></div>
+    AI Engine Active
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="page-title">Document Cross-Verification</div>
+  <div class="page-sub">Upload your PO, Inspection Report, and Invoice — AI will detect anomalies in seconds.</div>
+
+  <!-- UPLOAD -->
+  <div class="upload-section">
+    <div class="upload-card" id="card-po" onclick="loadDoc('po')">
+      <div class="check-badge">✓</div>
+      <div class="icon">📋</div>
+      <div class="card-title">Purchase Order</div>
+      <div class="card-desc">PO with items, quantities, prices</div>
+      <div class="file-name" id="fn-po">PO-2026-0847.pdf</div>
+    </div>
+    <div class="upload-card" id="card-ir" onclick="loadDoc('ir')">
+      <div class="check-badge">✓</div>
+      <div class="icon">🔍</div>
+      <div class="card-title">Inspection Report</div>
+      <div class="card-desc">QC results from factory</div>
+      <div class="file-name" id="fn-ir">IR-2026-0847-A.pdf</div>
+    </div>
+    <div class="upload-card" id="card-inv" onclick="loadDoc('inv')">
+      <div class="check-badge">✓</div>
+      <div class="icon">💰</div>
+      <div class="card-title">Commercial Invoice</div>
+      <div class="card-desc">Final billing from supplier</div>
+      <div class="file-name" id="fn-inv">INV-2026-0312.pdf</div>
+    </div>
+  </div>
+
+  <!-- ANALYZE BUTTON -->
+  <div class="analyze-area">
+    <button class="btn-analyze" id="btn-analyze" onclick="runAnalysis()">
+      🚀 RUN AI VERIFICATION
+    </button>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-section" id="progress-section">
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="progress-steps" id="progress-steps">
+      <div class="progress-step" id="ps-1">Parsing documents...</div>
+      <div class="progress-step" id="ps-2">Extracting line items...</div>
+      <div class="progress-step" id="ps-3">Cross-referencing PO ↔ Inspection...</div>
+      <div class="progress-step" id="ps-4">Cross-referencing PO ↔ Invoice...</div>
+      <div class="progress-step" id="ps-5">Detecting anomalies...</div>
+      <div class="progress-step" id="ps-6">Generating report...</div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results-section" id="results-section">
+    <!-- Summary -->
+    <div class="summary-grid">
+      <div class="summary-card critical">
+        <div class="sc-value">2</div>
+        <div class="sc-label">Critical Issues</div>
+      </div>
+      <div class="summary-card warning">
+        <div class="sc-value">2</div>
+        <div class="sc-label">Warnings</div>
+      </div>
+      <div class="summary-card ok">
+        <div class="sc-value">5</div>
+        <div class="sc-label">Fields Matched</div>
+      </div>
+      <div class="summary-card info">
+        <div class="sc-value">5s</div>
+        <div class="sc-label">Analysis Time</div>
+      </div>
+    </div>
+
+    <!-- Anomalies -->
+    <div class="anomalies-title">⚠️ Anomalies Detected</div>
+
+    <div class="anomaly-card critical" style="animation-delay: 0.1s">
+      <div class="anomaly-header">
+        <div class="anomaly-badge">CRITICAL</div>
+        <div style="font-size:12px; color: var(--gray-500)">Line 2 — VFD-185E</div>
+      </div>
+      <div class="anomaly-title">Quantity Mismatch: Invoice vs Purchase Order</div>
+      <div class="anomaly-body">
+        The invoice bills for <strong>48 units</strong> of Variable Frequency Drive VFD-185E,
+        but the PO specifies <strong>50 units</strong> and the inspection report confirms
+        <strong>50 units passed QC</strong>. The invoice is billing 2 units less than ordered and inspected.
+        This could indicate a shipment shortfall or an invoicing error.
+      </div>
+      <div class="anomaly-details">
+        <div class="anomaly-detail">
+          <div class="ad-label">PO Quantity</div>
+          <div class="ad-value">50 units</div>
+        </div>
+        <div class="anomaly-detail">
+          <div class="ad-label">Invoice Quantity</div>
+          <div class="ad-value red">48 units (−2)</div>
+        </div>
+        <div class="anomaly-detail">
+          <div class="ad-label">Impact</div>
+          <div class="ad-value amber">$640.00 discrepancy</div>
+        </div>
+        <div class="anomaly-detail">
+          <div class="ad-label">Recommendation</div>
+          <div class="ad-value">Confirm with factory before payment</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="anomaly-card critical" style="animation-delay: 0.2s">
+      <div class="anomaly-header">
+        <div class="anomaly-badge">CRITICAL</div>
+        <div style="font-size:12px; color: var(--gray-500)">Line 3 — CP-IP65-A</div>
+      </div>
+      <div class="anomaly-title">Unit Price Overcharge on Invoice</div>
+      <div class="anomaly-body">
+        The invoice charges <strong>$920.00/unit</strong> for Control Panel Assembly,
+        but the agreed PO price is <strong>$890.00/unit</strong>.
+        This is a <strong>$30.00/unit overcharge</strong> across 25 units,
+        totaling <strong>$750.00</strong> in excess billing.
+      </div>
+      <div class="anomaly-details">
+        <div class="anomaly-detail">
+          <div class="ad-label">PO Unit Price</div>
+          <div class="ad-value green">$890.00</div>
+        </div>
+        <div class="anomaly-detail">
+          <div class="ad-label">Invoice Unit Price</div>
+          <div class="ad-value red">$920.00 (+$30)</div>
+        </div>
+        <div class="anomaly-detail">
+          <div class="ad-label">Total Overcharge</div>
+          <div class="ad-value red">$750.00</div>
+        </div>
+        <div class="anomaly-detail">
+          <div class="ad-label">Recommendation</div>
+          <div class="ad-value">Request corrected invoice before payment</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="anomaly-card warning" style="animation-delay: 0.3s">
+      <div class="anomaly-header">
+        <div class="anomaly-badge">WARNING</div>
+        <div style="font-size:12px; color: var(--gray-500)">Line 1 — YE3-160L-4</div>
+      </div>
+      <div class="anomaly-title">Inspection: 2 Units Failed QC — Invoice Bills Full Quantity</div>
+      <div class="anomaly-body">
+        The inspection report shows <strong>2 motors failed QC</strong> (bearing noise exceeding 45dB threshold),
+        yet the invoice bills for <strong>all 50 units at full price</strong>.
+        The factory committed to repair within 3 days, but no re-inspection report has been provided.
+      </div>
+      <div class="anomaly-details">
+        <div class="anomaly-detail">
+          <div class="ad-label">QC Result</div>
+          <div class="ad-value amber">CONDITIONAL PASS (48/50)</div>
+        </div>
+        <div class="anomaly-detail">
+          <div class="ad-label">Invoice Quantity</div>
+          <div class="ad-value red">50 units (includes 2 failed)</div>
+        </div>
+        <div class="anomaly-detail">
+          <div class="ad-label">Action Required</div>
+          <div class="ad-value">Request re-inspection certificate</div>
+        </div>
+        <div class="anomaly-detail">
+          <div class="ad-label">Risk Level</div>
+          <div class="ad-value amber">Medium — quality risk</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="anomaly-card warning" style="animation-delay: 0.4s">
+      <div class="anomaly-header">
+        <div class="anomaly-badge">WARNING</div>
+        <div style="font-size:12px; color: var(--gray-500)">Total Invoice</div>
+      </div>
+      <div class="anomaly-title">Invoice Total Exceeds PO Total</div>
+      <div class="anomaly-body">
+        The invoice total is <strong>$67,760.00</strong> vs PO total of <strong>$67,300.00</strong>.
+        Difference of <strong>$460.00</strong>. This is due to the price overcharge on Control Panels
+        ($750) partially offset by the reduced VFD quantity (−$640) plus an undisclosed insurance charge ($350).
+      </div>
+      <div class="anomaly-details">
+        <div class="anomaly-detail">
+          <div class="ad-label">PO Total</div>
+          <div class="ad-value green">$67,300.00</div>
+        </div>
+        <div class="anomaly-detail">
+          <div class="ad-label">Invoice Total</div>
+          <div class="ad-value red">$67,760.00 (+$460)</div>
+        </div>
+        <div class="anomaly-detail">
+          <div class="ad-label">Unexplained Charge</div>
+          <div class="ad-value amber">$350.00 insurance (not in PO)</div>
+        </div>
+        <div class="anomaly-detail">
+          <div class="ad-label">Corrected Total Should Be</div>
+          <div class="ad-value green">$67,300.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Match table -->
+    <div class="match-section">
+      <div class="match-title">📊 Line-by-Line Cross-Reference</div>
+      <table class="match-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>PO Qty</th>
+            <th>Inspected</th>
+            <th>QC Passed</th>
+            <th>Invoice Qty</th>
+            <th>PO Price</th>
+            <th>Invoice Price</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>YE3-160L-4</strong><br><span style="color:var(--gray-500);font-size:12px">3-Phase Motor 15kW</span></td>
+            <td>50</td>
+            <td>50</td>
+            <td style="color:var(--amber)">48 ⚠️</td>
+            <td>50</td>
+            <td>$485.00</td>
+            <td>$485.00</td>
+            <td><span class="status-badge warn">⚠ QC Issue</span></td>
+          </tr>
+          <tr>
+            <td><strong>VFD-185E</strong><br><span style="color:var(--gray-500);font-size:12px">Variable Freq Drive</span></td>
+            <td>50</td>
+            <td>50</td>
+            <td>50</td>
+            <td style="color:var(--red)">48 ❌</td>
+            <td>$320.00</td>
+            <td>$320.00</td>
+            <td><span class="status-badge mismatch">✗ Qty Mismatch</span></td>
+          </tr>
+          <tr>
+            <td><strong>CP-IP65-A</strong><br><span style="color:var(--gray-500);font-size:12px">Control Panel IP65</span></td>
+            <td>25</td>
+            <td>25</td>
+            <td>25</td>
+            <td>25</td>
+            <td>$890.00</td>
+            <td style="color:var(--red)">$920.00 ❌</td>
+            <td><span class="status-badge mismatch">✗ Price Mismatch</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Report footer -->
+    <div class="report-footer">
+      <div class="rf-left">
+        <div class="rf-title">Verification Report #VR-2026-0847</div>
+        <div class="rf-sub">Generated by HORIZON DocVerify AI — February 20, 2026 at 14:35</div>
+      </div>
+      <button class="btn-export" onclick="exportPDF()">
+        📄 Export Full Report
+      </button>
+    </div>
+
+    <!-- Time saved -->
+    <div class="time-saved">
+      <div class="ts-big">2h 15min → 5 seconds</div>
+      <div class="ts-label">Time saved on this verification</div>
+      <div class="ts-detail">Manual review: ~2h15 per document set &nbsp;|&nbsp; AI verification: 5 seconds &nbsp;|&nbsp; <strong>99.4% faster</strong></div>
+    </div>
+
+    <!-- Restart -->
+    <div style="text-align:center; margin-top:32px;">
+      <button onclick="location.reload()" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); color:var(--gray-300); padding:14px 36px; font-size:14px; font-weight:700; border-radius:10px; cursor:pointer; transition:all 0.3s; font-family:inherit;" onmouseover="this.style.borderColor='rgba(16,185,129,0.4)';this.style.color='#10B981'" onmouseout="this.style.borderColor='rgba(255,255,255,0.15)';this.style.color='#D1D5DB'">
+        🔄 Run New Verification
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  let loaded = { po: false, ir: false, inv: false };
+
+  function loadDoc(type) {
+    const card = document.getElementById('card-' + type);
+    if (card.classList.contains('loaded')) return;
+
+    card.classList.add('loaded');
+    loaded[type] = true;
+
+    // Check if all loaded
+    if (loaded.po && loaded.ir && loaded.inv) {
+      document.getElementById('btn-analyze').classList.add('active');
+    }
+  }
+
+  async function runAnalysis() {
+    const btn = document.getElementById('btn-analyze');
+    btn.classList.add('running');
+    btn.textContent = '⏳ ANALYZING...';
+
+    const progress = document.getElementById('progress-section');
+    progress.classList.add('visible');
+    const bar = document.getElementById('progress-bar');
+
+    const steps = [
+      { id: 'ps-1', pct: 15, delay: 600 },
+      { id: 'ps-2', pct: 30, delay: 800 },
+      { id: 'ps-3', pct: 50, delay: 1000 },
+      { id: 'ps-4', pct: 70, delay: 900 },
+      { id: 'ps-5', pct: 88, delay: 1200 },
+      { id: 'ps-6', pct: 100, delay: 700 },
+    ];
+
+    for (let i = 0; i < steps.length; i++) {
+      const step = steps[i];
+      document.getElementById(step.id).classList.add('active');
+      bar.style.width = step.pct + '%';
+
+      await new Promise(r => setTimeout(r, step.delay));
+
+      document.getElementById(step.id).classList.remove('active');
+      document.getElementById(step.id).classList.add('done');
+    }
+
+    await new Promise(r => setTimeout(r, 400));
+
+    // Show results
+    btn.style.display = 'none';
+    progress.style.display = 'none';
+    document.getElementById('results-section').classList.add('visible');
+
+    // Smooth scroll to results
+    document.querySelector('.summary-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function exportPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF('p', 'mm', 'a4');
+    const W = 210, H = 297;
+    const M = 20; // margin
+    const CW = W - 2*M; // content width
+    let y = 0;
+
+    // Colors
+    const emerald = [16, 185, 129];
+    const darkGreen = [6, 78, 59];
+    const red = [239, 68, 68];
+    const amber = [245, 158, 11];
+    const darkText = [26, 26, 26];
+    const gray = [107, 114, 128];
+    const lightGray = [249, 250, 251];
+
+    // ── PAGE 1: COVER ──
+    // Header bar
+    doc.setFillColor(...emerald);
+    doc.rect(0, 0, W, 8, 'F');
+
+    y = 35;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(12);
+    doc.setTextColor(...emerald);
+    doc.text('HORIZON CONSULTING', W/2, y, { align: 'center' });
+
+    y += 20;
+    doc.setFontSize(28);
+    doc.setTextColor(...darkText);
+    doc.text('Verification Report', W/2, y, { align: 'center' });
+
+    y += 12;
+    doc.setFontSize(14);
+    doc.setTextColor(...gray);
+    doc.text('DocVerify AI — Automated Cross-Check', W/2, y, { align: 'center' });
+
+    // Line
+    y += 12;
+    doc.setDrawColor(...emerald);
+    doc.setLineWidth(0.8);
+    doc.line(W/2 - 30, y, W/2 + 30, y);
+
+    // Report info
+    y += 20;
+    doc.setFontSize(11);
+    doc.setTextColor(...darkText);
+    doc.setFont('helvetica', 'normal');
+    const info = [
+      ['Report ID:', 'VR-2026-0847'],
+      ['Date:', 'February 20, 2026'],
+      ['PO Reference:', 'PO-2026-0847'],
+      ['Buyer:', 'WEG Industries (Brazil)'],
+      ['Seller:', 'Jiangsu Huada Electric Motor Co., Ltd.'],
+      ['Via:', 'Labitech — Suzhou LABI Electromechanical Technology'],
+    ];
+    info.forEach(([label, value]) => {
+      doc.setFont('helvetica', 'bold');
+      doc.text(label, M + 20, y);
+      doc.setFont('helvetica', 'normal');
+      doc.text(value, M + 60, y);
+      y += 8;
+    });
+
+    // Summary box
+    y += 10;
+    doc.setFillColor(240, 253, 244);
+    doc.roundedRect(M, y, CW, 40, 3, 3, 'F');
+    doc.setDrawColor(...emerald);
+    doc.setLineWidth(0.3);
+    doc.roundedRect(M, y, CW, 40, 3, 3, 'S');
+
+    y += 12;
+    doc.setFontSize(10);
+    doc.setTextColor(...gray);
+    doc.text('SUMMARY', M + 8, y);
+    y += 10;
+    doc.setFontSize(18);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(...red);
+    doc.text('2 Critical', M + 8, y);
+    doc.setTextColor(...amber);
+    doc.text('2 Warnings', M + 55, y);
+    doc.setTextColor(...emerald);
+    doc.text('5 Matched', M + 110, y);
+    y += 10;
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(...gray);
+    doc.text('Analysis completed in 5 seconds', M + 8, y);
+
+    // Footer
+    doc.setFontSize(8);
+    doc.setTextColor(...gray);
+    doc.text('Generated by HORIZON DocVerify AI — horizon-consulting.eu', W/2, H - 15, { align: 'center' });
+    doc.setFillColor(...emerald);
+    doc.rect(0, H - 8, W, 8, 'F');
+
+    // ── PAGE 2: ANOMALIES ──
+    doc.addPage();
+    doc.setFillColor(...emerald);
+    doc.rect(0, 0, W, 8, 'F');
+
+    y = 22;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(18);
+    doc.setTextColor(...darkText);
+    doc.text('Anomalies Detected', M, y);
+
+    // Anomaly 1
+    y += 14;
+    doc.setFillColor(254, 242, 242);
+    doc.roundedRect(M, y, CW, 48, 3, 3, 'F');
+    doc.setFillColor(...red);
+    doc.rect(M, y, 3, 48, 'F');
+    y += 8;
+    doc.setFontSize(9);
+    doc.setTextColor(...red);
+    doc.setFont('helvetica', 'bold');
+    doc.text('CRITICAL', M + 8, y);
+    doc.setTextColor(...gray);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Line 2 — VFD-185E', M + CW - 50, y);
+    y += 7;
+    doc.setFontSize(13);
+    doc.setTextColor(...darkText);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Quantity Mismatch: Invoice vs Purchase Order', M + 8, y);
+    y += 8;
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Invoice bills 48 units, PO specifies 50 units, Inspection confirmed 50 passed.', M + 8, y);
+    y += 6;
+    doc.text('2 units missing from invoice. Financial impact: $640.00 discrepancy.', M + 8, y);
+    y += 7;
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(...emerald);
+    doc.text('Recommendation: Confirm with factory before payment', M + 8, y);
+
+    // Anomaly 2
+    y += 16;
+    doc.setFillColor(254, 242, 242);
+    doc.roundedRect(M, y, CW, 48, 3, 3, 'F');
+    doc.setFillColor(...red);
+    doc.rect(M, y, 3, 48, 'F');
+    y += 8;
+    doc.setFontSize(9);
+    doc.setTextColor(...red);
+    doc.setFont('helvetica', 'bold');
+    doc.text('CRITICAL', M + 8, y);
+    doc.setTextColor(...gray);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Line 3 — CP-IP65-A', M + CW - 50, y);
+    y += 7;
+    doc.setFontSize(13);
+    doc.setTextColor(...darkText);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Unit Price Overcharge on Invoice', M + 8, y);
+    y += 8;
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Invoice charges $920.00/unit vs PO agreed price of $890.00/unit.', M + 8, y);
+    y += 6;
+    doc.text('$30.00/unit overcharge x 25 units = $750.00 total excess billing.', M + 8, y);
+    y += 7;
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(...emerald);
+    doc.text('Recommendation: Request corrected invoice before payment', M + 8, y);
+
+    // Anomaly 3
+    y += 16;
+    doc.setFillColor(255, 251, 235);
+    doc.roundedRect(M, y, CW, 48, 3, 3, 'F');
+    doc.setFillColor(...amber);
+    doc.rect(M, y, 3, 48, 'F');
+    y += 8;
+    doc.setFontSize(9);
+    doc.setTextColor(...amber);
+    doc.setFont('helvetica', 'bold');
+    doc.text('WARNING', M + 8, y);
+    doc.setTextColor(...gray);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Line 1 — YE3-160L-4', M + CW - 55, y);
+    y += 7;
+    doc.setFontSize(13);
+    doc.setTextColor(...darkText);
+    doc.setFont('helvetica', 'bold');
+    doc.text('2 Units Failed QC — Invoice Bills Full Quantity', M + 8, y);
+    y += 8;
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Inspection: 2 motors failed (bearing noise >45dB). Invoice charges all 50 at full price.', M + 8, y);
+    y += 6;
+    doc.text('Factory committed to repair within 3 days. No re-inspection report provided.', M + 8, y);
+    y += 7;
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(...emerald);
+    doc.text('Recommendation: Request re-inspection certificate before shipment', M + 8, y);
+
+    // Anomaly 4
+    y += 16;
+    doc.setFillColor(255, 251, 235);
+    doc.roundedRect(M, y, CW, 42, 3, 3, 'F');
+    doc.setFillColor(...amber);
+    doc.rect(M, y, 3, 42, 'F');
+    y += 8;
+    doc.setFontSize(9);
+    doc.setTextColor(...amber);
+    doc.setFont('helvetica', 'bold');
+    doc.text('WARNING', M + 8, y);
+    doc.setTextColor(...gray);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Total Invoice', M + CW - 35, y);
+    y += 7;
+    doc.setFontSize(13);
+    doc.setTextColor(...darkText);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Invoice Total Exceeds PO Total by $460.00', M + 8, y);
+    y += 8;
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Invoice: $67,760.00 vs PO: $67,300.00. Includes $350 undisclosed insurance charge.', M + 8, y);
+    y += 7;
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(...emerald);
+    doc.text('Recommendation: Dispute overcharges and request revised invoice', M + 8, y);
+
+    // Footer
+    doc.setFontSize(8);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(...gray);
+    doc.text('Generated by HORIZON DocVerify AI — horizon-consulting.eu', W/2, H - 15, { align: 'center' });
+    doc.setFillColor(...emerald);
+    doc.rect(0, H - 8, W, 8, 'F');
+
+    // ── PAGE 3: LINE ITEMS + SUMMARY ──
+    doc.addPage();
+    doc.setFillColor(...emerald);
+    doc.rect(0, 0, W, 8, 'F');
+
+    y = 22;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(18);
+    doc.setTextColor(...darkText);
+    doc.text('Line-by-Line Cross-Reference', M, y);
+
+    // Table header
+    y += 12;
+    const cols = ['Item', 'PO Qty', 'Inspected', 'QC Pass', 'Inv Qty', 'PO Price', 'Inv Price', 'Status'];
+    const colW = [42, 16, 20, 16, 16, 20, 20, 20];
+    let x = M;
+    doc.setFillColor(...emerald);
+    doc.rect(M, y - 5, CW, 10, 'F');
+    doc.setFontSize(8);
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    cols.forEach((col, i) => {
+      doc.text(col, x + 2, y + 1);
+      x += colW[i];
+    });
+
+    // Rows
+    const rows = [
+      ['YE3-160L-4', '50', '50', '48', '50', '$485', '$485', 'QC Issue'],
+      ['VFD-185E', '50', '50', '50', '48', '$320', '$320', 'Qty Mismatch'],
+      ['CP-IP65-A', '25', '25', '25', '25', '$890', '$920', 'Price Mismatch'],
+    ];
+    const statusColors = { 'QC Issue': amber, 'Qty Mismatch': red, 'Price Mismatch': red };
+
+    y += 8;
+    rows.forEach((row, ri) => {
+      y += 2;
+      if (ri % 2 === 1) {
+        doc.setFillColor(...lightGray);
+        doc.rect(M, y - 5, CW, 10, 'F');
+      }
+      x = M;
+      doc.setFontSize(8);
+      row.forEach((cell, ci) => {
+        if (ci === 7) {
+          doc.setTextColor(...(statusColors[cell] || darkText));
+          doc.setFont('helvetica', 'bold');
+        } else {
+          doc.setTextColor(...darkText);
+          doc.setFont('helvetica', 'normal');
+        }
+        doc.text(cell, x + 2, y + 1);
+        x += colW[ci];
+      });
+      y += 8;
+    });
+
+    // Financial Summary
+    y += 20;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(18);
+    doc.setTextColor(...darkText);
+    doc.text('Financial Summary', M, y);
+
+    y += 14;
+    const finData = [
+      ['PO Total (agreed)', '$67,300.00', emerald],
+      ['Invoice Total (billed)', '$67,760.00', red],
+      ['Difference', '+$460.00', red],
+      ['', '', darkText],
+      ['Price overcharge (CP-IP65-A)', '$750.00', red],
+      ['Quantity shortfall (VFD-185E)', '-$640.00', amber],
+      ['Unauthorized insurance', '$350.00', amber],
+      ['', '', darkText],
+      ['Total money at risk', '$1,740.00', red],
+    ];
+    finData.forEach(([label, value, color]) => {
+      if (!label) { y += 4; return; }
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(11);
+      doc.setTextColor(...darkText);
+      doc.text(label, M + 8, y);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(...color);
+      doc.text(value, M + CW - 10, y, { align: 'right' });
+      y += 9;
+    });
+
+    // Time saved box
+    y += 16;
+    doc.setFillColor(240, 253, 244);
+    doc.roundedRect(M, y, CW, 35, 3, 3, 'F');
+    doc.setDrawColor(...emerald);
+    doc.roundedRect(M, y, CW, 35, 3, 3, 'S');
+    y += 14;
+    doc.setFontSize(20);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(...emerald);
+    doc.text('2h 15min    5 seconds', W/2, y, { align: 'center' });
+    y += 10;
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(...gray);
+    doc.text('Manual review vs AI verification — 99.4% faster', W/2, y, { align: 'center' });
+
+    // Footer
+    doc.setFontSize(8);
+    doc.setTextColor(...gray);
+    doc.text('Generated by HORIZON DocVerify AI — horizon-consulting.eu', W/2, H - 15, { align: 'center' });
+    doc.text('This report is confidential and intended for Labitech use only.', W/2, H - 10, { align: 'center' });
+    doc.setFillColor(...emerald);
+    doc.rect(0, H - 8, W, 8, 'F');
+
+    // Save
+    doc.save('HORIZON-DocVerify-Report-VR-2026-0847.pdf');
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Email IA - Portfolio BTS SIO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+
+        /* LED Line Effect - Centered - Background */
+        .led-line {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, transparent 0%, rgba(168, 85, 247, 0.5) 10%, rgba(168, 85, 247, 0.9) 30%, rgba(192, 132, 252, 1) 50%, rgba(168, 85, 247, 0.9) 70%, rgba(168, 85, 247, 0.5) 90%, transparent 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .led-line::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 0;
+            bottom: 0;
+            width: 33px;
+            background: linear-gradient(180deg, transparent 0%, rgba(168, 85, 247, 0.15) 10%, rgba(168, 85, 247, 0.4) 30%, rgba(192, 132, 252, 0.6) 50%, rgba(168, 85, 247, 0.4) 70%, rgba(168, 85, 247, 0.15) 90%, transparent 100%);
+            filter: blur(12px);
+        }
+        .led-line::after {
+            content: '';
+            position: absolute;
+            left: -50px;
+            top: 0;
+            bottom: 0;
+            width: 103px;
+            background: linear-gradient(180deg, transparent 0%, rgba(168, 85, 247, 0.08) 15%, rgba(168, 85, 247, 0.2) 40%, rgba(192, 132, 252, 0.25) 50%, rgba(168, 85, 247, 0.2) 60%, rgba(168, 85, 247, 0.08) 85%, transparent 100%);
+            filter: blur(30px);
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+        .glass-card-highlight {
+            background: rgba(168, 85, 247, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        /* Background Gradient */
+        .bg-gradient-radial {
+            background: radial-gradient(ellipse at 50% 0%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+                        radial-gradient(ellipse at 20% 80%, rgba(192, 132, 252, 0.08) 0%, transparent 40%);
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 bg-gradient-radial text-white min-h-screen">
+    <!-- LED Line -->
+    <div class="led-line hidden lg:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-white font-semibold text-lg hover:opacity-80 transition-opacity">
+                <div class="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center text-sm font-bold">T</div>
+                Portfolio
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm">
+                <a href="index.html#about" class="text-zinc-400 hover:text-white transition-colors">Profil</a>
+                <a href="index.html#skills" class="text-zinc-400 hover:text-white transition-colors">Compétences</a>
+                <a href="index.html#stages" class="text-zinc-400 hover:text-white transition-colors">Stages</a>
+                <a href="index.html#projects" class="text-white">Projets</a>
+                <a href="index.html#veille" class="text-zinc-400 hover:text-white transition-colors">Veille</a>
+            </div>
+            <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs font-medium border border-purple-500/30">Projet personnel</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-28 pb-20 px-6">
+        <div class="max-w-4xl mx-auto">
+
+            <!-- Hero -->
+            <section class="mb-10 animate-fade-in">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-16 h-16 bg-purple-600 rounded-2xl flex items-center justify-center">
+                        <iconify-icon icon="lucide:mail-check" width="32" class="text-white"></iconify-icon>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold text-white">Agent Email IA</h1>
+                        <p class="text-zinc-400">Tri automatique et réponses intelligentes</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs border border-purple-500/30">n8n</span>
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs border border-purple-500/30">OpenAI</span>
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs border border-purple-500/30">Gmail API</span>
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs border border-purple-500/30">Text Classification</span>
+                </div>
+            </section>
+
+            <!-- Contexte -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="lucide:info" width="20" class="text-purple-400"></iconify-icon>
+                    </div>
+                    Contexte
+                </h2>
+                <p class="text-zinc-300 leading-relaxed">
+                    Ce projet personnel vise à automatiser la gestion des emails entrants. L'agent IA analyse chaque email, le catégorise automatiquement et applique l'action appropriée : réponse automatique, création de brouillon, transfert ou archivage. Idéal pour les professionnels recevant un volume important d'emails.
+                </p>
+            </section>
+
+            <!-- Workflow -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in" style="animation-delay: 0.1s;">
+                <h2 class="text-xl font-semibold mb-6 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-red-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="logos:google-gmail" width="20"></iconify-icon>
+                    </div>
+                    Workflow Email Classification
+                </h2>
+
+                <!-- Screenshot -->
+                <div class="mb-8">
+                    <img src="images/email-agent.png" alt="Workflow Email Agent n8n" class="w-full rounded-lg border border-white/10">
+                </div>
+
+                <!-- Categories -->
+                <h3 class="font-medium text-white mb-4 text-sm uppercase tracking-wider text-zinc-400">Catégories de classification</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="glass-card-highlight rounded-xl p-4 border border-purple-500/30 hover:border-purple-500/50 transition-colors">
+                        <div class="flex items-center gap-2 mb-2">
+                            <iconify-icon icon="lucide:headset" width="18" class="text-purple-400"></iconify-icon>
+                            <strong class="text-white font-medium">Support</strong>
+                        </div>
+                        <p class="text-xs text-zinc-400">Demandes clients → Agent IA génère une réponse personnalisée</p>
+                    </div>
+                    <div class="glass-card-highlight rounded-xl p-4 border border-green-500/30 hover:border-green-500/50 transition-colors">
+                        <div class="flex items-center gap-2 mb-2">
+                            <iconify-icon icon="lucide:credit-card" width="18" class="text-green-400"></iconify-icon>
+                            <strong class="text-white font-medium">Finance</strong>
+                        </div>
+                        <p class="text-xs text-zinc-400">Factures, paiements → Transfert + notification</p>
+                    </div>
+                    <div class="glass-card-highlight rounded-xl p-4 border border-red-500/30 hover:border-red-500/50 transition-colors">
+                        <div class="flex items-center gap-2 mb-2">
+                            <iconify-icon icon="lucide:alert-triangle" width="18" class="text-red-400"></iconify-icon>
+                            <strong class="text-white font-medium">Priorité</strong>
+                        </div>
+                        <p class="text-xs text-zinc-400">Urgent → Agent "Mr. Doomsday" crée un brouillon de réponse</p>
+                    </div>
+                    <div class="glass-card-highlight rounded-xl p-4 border border-yellow-500/30 hover:border-yellow-500/50 transition-colors">
+                        <div class="flex items-center gap-2 mb-2">
+                            <iconify-icon icon="lucide:tag" width="18" class="text-yellow-400"></iconify-icon>
+                            <strong class="text-white font-medium">Promotion</strong>
+                        </div>
+                        <p class="text-xs text-zinc-400">Newsletters, pubs → Marquer comme lu, archiver</p>
+                    </div>
+                </div>
+
+                <!-- 2 colonnes -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-medium text-white mb-4 flex items-center gap-2">
+                            <iconify-icon icon="lucide:list-ordered" width="18" class="text-purple-400"></iconify-icon>
+                            Flux de traitement
+                        </h3>
+                        <ol class="space-y-3 text-sm text-zinc-400">
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-xs flex items-center justify-center flex-shrink-0 font-medium">1</span>
+                                Gmail Trigger détecte un nouvel email
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-xs flex items-center justify-center flex-shrink-0 font-medium">2</span>
+                                Text Classifier (OpenAI) analyse le contenu
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-xs flex items-center justify-center flex-shrink-0 font-medium">3</span>
+                                Routage vers la branche appropriée
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-xs flex items-center justify-center flex-shrink-0 font-medium">4</span>
+                                Label Gmail appliqué automatiquement
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 text-xs flex items-center justify-center flex-shrink-0 font-medium">5</span>
+                                Action exécutée (réponse, brouillon, archive)
+                            </li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-white mb-4 flex items-center gap-2">
+                            <iconify-icon icon="lucide:cpu" width="18" class="text-violet-400"></iconify-icon>
+                            Technologies
+                        </h3>
+                        <ul class="space-y-3 text-sm text-zinc-400">
+                            <li class="flex gap-3">
+                                <iconify-icon icon="lucide:brain" width="16" class="text-purple-400 mt-0.5"></iconify-icon>
+                                <span><strong class="text-white">OpenAI GPT</strong> — Classification et génération</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <iconify-icon icon="lucide:mail" width="16" class="text-purple-400 mt-0.5"></iconify-icon>
+                                <span><strong class="text-white">Gmail API</strong> — Lecture, labels, envoi</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <iconify-icon icon="lucide:bot" width="16" class="text-purple-400 mt-0.5"></iconify-icon>
+                                <span><strong class="text-white">Customer Support Agent</strong> — Réponses support</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <iconify-icon icon="lucide:skull" width="16" class="text-purple-400 mt-0.5"></iconify-icon>
+                                <span><strong class="text-white">Mr. Doomsday Agent</strong> — Urgences</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Fonctionnalités -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in" style="animation-delay: 0.2s;">
+                <h2 class="text-xl font-semibold mb-6 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="lucide:sparkles" width="20" class="text-purple-400"></iconify-icon>
+                    </div>
+                    Fonctionnalités clés
+                </h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center p-4">
+                        <div class="w-14 h-14 rounded-xl bg-purple-500/20 flex items-center justify-center mx-auto mb-4">
+                            <iconify-icon icon="lucide:zap" width="28" class="text-purple-400"></iconify-icon>
+                        </div>
+                        <h3 class="font-medium text-white mb-2">Temps réel</h3>
+                        <p class="text-sm text-zinc-400">Traitement instantané à l'arrivée de chaque email</p>
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="w-14 h-14 rounded-xl bg-violet-500/20 flex items-center justify-center mx-auto mb-4">
+                            <iconify-icon icon="lucide:git-branch" width="28" class="text-violet-400"></iconify-icon>
+                        </div>
+                        <h3 class="font-medium text-white mb-2">Multi-actions</h3>
+                        <p class="text-sm text-zinc-400">Réponse, brouillon, transfert ou archivage selon contexte</p>
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="w-14 h-14 rounded-xl bg-emerald-500/20 flex items-center justify-center mx-auto mb-4">
+                            <iconify-icon icon="lucide:shield-check" width="28" class="text-emerald-400"></iconify-icon>
+                        </div>
+                        <h3 class="font-medium text-white mb-2">Contrôle humain</h3>
+                        <p class="text-sm text-zinc-400">Brouillons pour validation avant envoi sur les sujets sensibles</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cas d'usage -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in" style="animation-delay: 0.3s;">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-violet-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="lucide:users" width="20" class="text-violet-400"></iconify-icon>
+                    </div>
+                    Cas d'usage
+                </h2>
+                <ul class="space-y-4 text-zinc-300">
+                    <li class="flex gap-3">
+                        <iconify-icon icon="lucide:check-circle" width="20" class="text-green-400 flex-shrink-0 mt-0.5"></iconify-icon>
+                        <span><strong class="text-white">Entrepreneurs</strong> — Gérer automatiquement les demandes clients pendant qu'ils travaillent</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <iconify-icon icon="lucide:check-circle" width="20" class="text-green-400 flex-shrink-0 mt-0.5"></iconify-icon>
+                        <span><strong class="text-white">Support client</strong> — Pré-trier et répondre aux demandes niveau 1</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <iconify-icon icon="lucide:check-circle" width="20" class="text-green-400 flex-shrink-0 mt-0.5"></iconify-icon>
+                        <span><strong class="text-white">Commerciaux</strong> — Ne jamais rater une opportunité urgente</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Compétences -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in" style="animation-delay: 0.4s;">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="lucide:award" width="20" class="text-purple-400"></iconify-icon>
+                    </div>
+                    Compétences mobilisées
+                </h2>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-4 py-2 rounded-full text-sm bg-purple-500/20 border border-purple-500/30 text-purple-300">C5 — Mettre à disposition un service</span>
+                    <span class="px-4 py-2 rounded-full text-sm bg-purple-500/20 border border-purple-500/30 text-purple-300">C6 — Développement professionnel</span>
+                </div>
+            </section>
+
+            <!-- Back button -->
+            <div class="text-center animate-fade-in" style="animation-delay: 0.5s;">
+                <a href="index.html#projects" class="inline-flex items-center gap-2 px-6 py-3 glass-card hover:bg-white/5 rounded-lg text-white transition-colors">
+                    <iconify-icon icon="lucide:arrow-left" width="18"></iconify-icon>
+                    Retour aux projets
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-white/5">
+        <div class="max-w-4xl mx-auto text-center text-zinc-500 text-sm">
+            Portfolio BTS SIO SLAM — Tamyme KHERRADJ — Session 2026
+        </div>
+    </footer>
+
+</body>
+</html>

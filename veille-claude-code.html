@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code : L'agent IA qui révolutionne le développement - Veille Technologique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+
+        /* LED Line Effect - Centered - Background */
+        .led-line {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg,
+                transparent 0%,
+                rgba(168, 85, 247, 0.5) 10%,
+                rgba(168, 85, 247, 0.9) 30%,
+                rgba(192, 132, 252, 1) 50%,
+                rgba(168, 85, 247, 0.9) 70%,
+                rgba(168, 85, 247, 0.5) 90%,
+                transparent 100%
+            );
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .led-line::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 0;
+            bottom: 0;
+            width: 33px;
+            background: linear-gradient(180deg,
+                transparent 0%,
+                rgba(168, 85, 247, 0.15) 10%,
+                rgba(168, 85, 247, 0.4) 30%,
+                rgba(192, 132, 252, 0.6) 50%,
+                rgba(168, 85, 247, 0.4) 70%,
+                rgba(168, 85, 247, 0.15) 90%,
+                transparent 100%
+            );
+            filter: blur(12px);
+        }
+
+        .led-line::after {
+            content: '';
+            position: absolute;
+            left: -50px;
+            top: 0;
+            bottom: 0;
+            width: 103px;
+            background: linear-gradient(180deg,
+                transparent 0%,
+                rgba(168, 85, 247, 0.08) 15%,
+                rgba(168, 85, 247, 0.2) 40%,
+                rgba(192, 132, 252, 0.25) 50%,
+                rgba(168, 85, 247, 0.2) 60%,
+                rgba(168, 85, 247, 0.08) 85%,
+                transparent 100%
+            );
+            filter: blur(30px);
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(168, 85, 247, 0.3);
+            box-shadow: 0 8px 32px rgba(168, 85, 247, 0.1);
+        }
+
+        .glass-card-highlight {
+            background: rgba(168, 85, 247, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .glass-card-highlight:hover {
+            background: rgba(168, 85, 247, 0.08);
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 8px 32px rgba(168, 85, 247, 0.15);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        .animate-glow { animation: glow 3s ease-in-out infinite; }
+
+        /* Background Gradient */
+        .bg-gradient-radial {
+            background: radial-gradient(ellipse at 50% 0%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+                        radial-gradient(ellipse at 20% 80%, rgba(192, 132, 252, 0.08) 0%, transparent 40%);
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen bg-gradient-radial">
+
+    <!-- LED Line -->
+    <div class="led-line animate-glow hidden lg:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="text-xl font-semibold bg-gradient-to-r from-purple-400 to-violet-400 bg-clip-text text-transparent">Tamyme</a>
+            <div class="hidden md:flex items-center gap-8 text-sm text-zinc-400">
+                <a href="index.html#about" class="hover:text-purple-400 transition-colors">Profil</a>
+                <a href="index.html#skills" class="hover:text-purple-400 transition-colors">Compétences</a>
+                <a href="index.html#stages" class="hover:text-purple-400 transition-colors">Stages</a>
+                <a href="index.html#projects" class="hover:text-purple-400 transition-colors">Projets</a>
+                <a href="index.html#veille" class="text-purple-400">Veille</a>
+            </div>
+            <a href="index.html#veille" class="px-4 py-2 glass-card rounded-lg text-sm font-medium hover:bg-white/10 transition-colors inline-flex items-center gap-2">
+                <iconify-icon icon="lucide:arrow-left" width="16"></iconify-icon>
+                Retour
+            </a>
+        </div>
+    </nav>
+
+    <!-- Article -->
+    <main class="pt-28 pb-20 px-6">
+        <article class="max-w-4xl mx-auto">
+
+            <!-- Article Header -->
+            <header class="mb-12 animate-fade-in">
+                <div class="flex flex-wrap items-center gap-3 mb-6">
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-300 rounded-full text-xs border border-purple-500/30">Intelligence Artificielle</span>
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-300 rounded-full text-xs border border-purple-500/30">Développement</span>
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-300 rounded-full text-xs border border-purple-500/30">Agents IA</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                    Claude Code : L'agent IA qui révolutionne le développement logiciel
+                </h1>
+                <p class="text-xl text-zinc-400 mb-8 leading-relaxed">
+                    Comment Anthropic a créé l'outil qui transforme la façon dont les développeurs travaillent
+                </p>
+                <div class="flex flex-wrap items-center gap-6 text-sm text-zinc-500">
+                    <span class="flex items-center gap-2">
+                        <iconify-icon icon="lucide:calendar" width="16"></iconify-icon>
+                        Avril 2026
+                    </span>
+                    <span class="flex items-center gap-2">
+                        <iconify-icon icon="lucide:clock" width="16"></iconify-icon>
+                        8 min de lecture
+                    </span>
+                    <span class="flex items-center gap-2">
+                        <iconify-icon icon="lucide:user" width="16"></iconify-icon>
+                        Tamyme KHERRADJ
+                    </span>
+                </div>
+            </header>
+
+            <!-- Table of Contents -->
+            <nav class="glass-card-highlight rounded-xl p-6 mb-12 animate-fade-in">
+                <h2 class="font-semibold text-lg mb-4 flex items-center gap-2">
+                    <iconify-icon icon="lucide:list" width="20" class="text-purple-400"></iconify-icon>
+                    Sommaire
+                </h2>
+                <ol class="space-y-2 text-zinc-400">
+                    <li><a href="#introduction" class="hover:text-purple-300 transition-colors">1. Introduction : Qu'est-ce que Claude Code ?</a></li>
+                    <li><a href="#fonctionnement" class="hover:text-purple-300 transition-colors">2. Comment ça fonctionne ?</a></li>
+                    <li><a href="#historique" class="hover:text-purple-300 transition-colors">3. Historique et évolutions</a></li>
+                    <li><a href="#adoption" class="hover:text-purple-300 transition-colors">4. Adoption et chiffres clés</a></li>
+                    <li><a href="#ecosysteme" class="hover:text-purple-300 transition-colors">5. L'écosystème : MCP, Skills et extensions</a></li>
+                    <li><a href="#comparaison" class="hover:text-purple-300 transition-colors">6. Comparaison avec les concurrents</a></li>
+                    <li><a href="#utilisation" class="hover:text-purple-300 transition-colors">7. Mon utilisation personnelle</a></li>
+                    <li><a href="#avenir" class="hover:text-purple-300 transition-colors">8. Perspectives d'avenir</a></li>
+                    <li><a href="#conclusion" class="hover:text-purple-300 transition-colors">9. Conclusion</a></li>
+                </ol>
+            </nav>
+
+            <!-- Content -->
+            <div class="space-y-12">
+
+                <!-- Section 1 -->
+                <section id="introduction" class="animate-fade-in">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300 font-semibold">1</div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white">Introduction : Qu'est-ce que Claude Code ?</h2>
+                    </div>
+                    <div class="glass-card rounded-xl p-8">
+                        <div class="space-y-4 text-zinc-300 leading-relaxed">
+                            <p>
+                                <strong class="text-white">Claude Code</strong> est un outil en ligne de commande (CLI) développé par Anthropic, lancé en février 2025. Il s'agit d'un <strong class="text-white">agent IA agentique</strong> qui permet aux développeurs de déléguer des tâches de codage directement depuis leur terminal.
+                            </p>
+                            <p>
+                                Contrairement aux assistants de code traditionnels qui se contentent de suggérer du code, Claude Code peut <strong class="text-white">exécuter des actions</strong> : lire et écrire des fichiers, exécuter des commandes shell, naviguer dans une codebase, et même effectuer des recherches sur le web pour résoudre des problèmes.
+                            </p>
+                            <p>
+                                En pratique, un développeur peut demander à Claude Code de "corriger tous les bugs de typage dans ce projet" ou "ajouter des tests unitaires pour cette fonction", et l'agent va analyser le code, planifier les modifications, et les exécuter de manière autonome.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2 -->
+                <section id="fonctionnement" class="animate-fade-in" style="animation-delay: 0.1s;">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300 font-semibold">2</div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white">Comment ça fonctionne ?</h2>
+                    </div>
+                    <div class="glass-card rounded-xl p-8 mb-6">
+                        <p class="text-zinc-300 leading-relaxed mb-6">
+                            Claude Code fonctionne comme une interface entre le développeur et les modèles Claude hébergés sur les serveurs d'Anthropic. Voici son architecture :
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="glass-card rounded-xl p-5">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                                        <iconify-icon icon="lucide:terminal" width="20" class="text-purple-400"></iconify-icon>
+                                    </div>
+                                    <strong class="text-white font-medium">Interface CLI</strong>
+                                </div>
+                                <p class="text-sm text-zinc-400">Le développeur interagit via le terminal. Les commandes sont envoyées à Claude qui les interprète et planifie les actions.</p>
+                            </div>
+                            <div class="glass-card rounded-xl p-5">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                                        <iconify-icon icon="lucide:brain" width="20" class="text-purple-400"></iconify-icon>
+                                    </div>
+                                    <strong class="text-white font-medium">Modèle Claude</strong>
+                                </div>
+                                <p class="text-sm text-zinc-400">Le cerveau de l'opération. Claude analyse le contexte, comprend l'intention et génère un plan d'action.</p>
+                            </div>
+                            <div class="glass-card rounded-xl p-5">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                                        <iconify-icon icon="lucide:folder-open" width="20" class="text-purple-400"></iconify-icon>
+                                    </div>
+                                    <strong class="text-white font-medium">Accès au système</strong>
+                                </div>
+                                <p class="text-sm text-zinc-400">Claude Code peut lire/écrire des fichiers, exécuter des commandes bash, et interagir avec Git.</p>
+                            </div>
+                            <div class="glass-card rounded-xl p-5">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                                        <iconify-icon icon="lucide:plug" width="20" class="text-purple-400"></iconify-icon>
+                                    </div>
+                                    <strong class="text-white font-medium">MCP (Connexions)</strong>
+                                </div>
+                                <p class="text-sm text-zinc-400">Via le Model Context Protocol, Claude peut se connecter à des services externes : bases de données, APIs, navigateur web.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card-highlight border-l-4 border-purple-500 rounded-r-xl p-6">
+                        <p class="text-zinc-300 italic">
+                            <iconify-icon icon="lucide:quote" width="20" class="text-purple-400 inline mr-2"></iconify-icon>
+                            "Claude Code n'est pas un autocomplete amélioré. C'est un véritable collaborateur qui comprend votre projet dans son ensemble et peut prendre des initiatives."
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 3 -->
+                <section id="historique" class="animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300 font-semibold">3</div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white">Historique et évolutions</h2>
+                    </div>
+                    <div class="glass-card rounded-xl p-8">
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-14 h-14 rounded-full glass-card flex items-center justify-center text-zinc-300 font-mono text-sm">11/24</div>
+                                    <div class="w-0.5 h-full bg-zinc-800 mt-2"></div>
+                                </div>
+                                <div class="pb-6">
+                                    <h4 class="font-medium text-white mb-1">Lancement du MCP</h4>
+                                    <p class="text-zinc-400 text-sm">Anthropic lance le Model Context Protocol, le standard de connexion entre IA et sources de données externes.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-14 h-14 rounded-full glass-card flex items-center justify-center text-zinc-300 font-mono text-sm">02/25</div>
+                                    <div class="w-0.5 h-full bg-zinc-800 mt-2"></div>
+                                </div>
+                                <div class="pb-6">
+                                    <h4 class="font-medium text-white mb-1">Lancement de Claude Code (Preview)</h4>
+                                    <p class="text-zinc-400 text-sm">Anthropic dévoile Claude Code en version preview.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-14 h-14 rounded-full glass-card flex items-center justify-center text-zinc-300 font-mono text-sm">05/25</div>
+                                    <div class="w-0.5 h-full bg-zinc-800 mt-2"></div>
+                                </div>
+                                <div class="pb-6">
+                                    <h4 class="font-medium text-white mb-1">Disponibilité générale + Claude 4</h4>
+                                    <p class="text-zinc-400 text-sm">Claude Code sort de preview. Lancement simultané de Claude 4.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-14 h-14 rounded-full glass-card-highlight flex items-center justify-center text-emerald-400 font-mono text-sm">07/25</div>
+                                    <div class="w-0.5 h-full bg-zinc-800 mt-2"></div>
+                                </div>
+                                <div class="pb-6">
+                                    <h4 class="font-medium text-white mb-1">Explosion de l'adoption (+5,5x revenus)</h4>
+                                    <p class="text-zinc-400 text-sm">L'outil devient viral, notamment pour le "vibe coding".</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-14 h-14 rounded-full glass-card-highlight flex items-center justify-center text-emerald-400 font-mono text-sm">01/26</div>
+                                    <div class="w-0.5 h-full bg-zinc-800 mt-2"></div>
+                                </div>
+                                <div class="pb-6">
+                                    <h4 class="font-medium text-white mb-1">Agent Skills + Claude Cowork</h4>
+                                    <p class="text-zinc-400 text-sm">Anthropic lance Agent Skills comme standard ouvert.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-14 h-14 rounded-full glass-card-highlight flex items-center justify-center text-purple-400 font-mono text-sm">04/26</div>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-white mb-1">Claude Managed Agents</h4>
+                                    <p class="text-zinc-400 text-sm">Service cloud pour déployer des agents IA en production.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4 -->
+                <section id="adoption" class="animate-fade-in" style="animation-delay: 0.3s;">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300 font-semibold">4</div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white">Adoption et chiffres clés</h2>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-4 mb-6">
+                        <div class="glass-card rounded-xl p-6 text-center">
+                            <div class="text-4xl font-bold text-white mb-2">41-68%</div>
+                            <p class="text-zinc-400 text-sm">des développeurs utilisent Claude ou Claude Code</p>
+                        </div>
+                        <div class="glass-card rounded-xl p-6 text-center">
+                            <div class="text-4xl font-bold text-emerald-400 mb-2">5,5x</div>
+                            <p class="text-zinc-400 text-sm">augmentation des revenus Claude Code en juillet 2025</p>
+                        </div>
+                        <div class="glass-card rounded-xl p-6 text-center">
+                            <div class="text-4xl font-bold text-purple-400 mb-2">30 Mds$</div>
+                            <p class="text-zinc-400 text-sm">chiffre d'affaires annualisé d'Anthropic</p>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-8">
+                        <h4 class="font-medium text-white mb-4">Qui utilise Claude Code ?</h4>
+                        <ul class="space-y-4 text-zinc-300">
+                            <li class="flex gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:building-2" width="18" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <span><strong class="text-white">Grandes entreprises tech</strong> — Des employés de Microsoft, Google et même OpenAI utilisent Claude Code.</span>
+                            </li>
+                            <li class="flex gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:users" width="18" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <span><strong class="text-white">Développeurs indépendants</strong> — L'outil est particulièrement populaire pour le prototypage rapide.</span>
+                            </li>
+                            <li class="flex gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:sparkles" width="18" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <span><strong class="text-white">Non-développeurs</strong> — Le phénomène du "vibe coding" : des personnes sans formation technique créent des applications.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 5 -->
+                <section id="ecosysteme" class="animate-fade-in" style="animation-delay: 0.4s;">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300 font-semibold">5</div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white">L'écosystème : MCP, Skills et extensions</h2>
+                    </div>
+                    <div class="glass-card rounded-xl p-8 mb-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                                <iconify-icon icon="lucide:plug" width="20" class="text-purple-400"></iconify-icon>
+                            </div>
+                            <h4 class="font-medium text-white">Model Context Protocol (MCP)</h4>
+                        </div>
+                        <p class="text-zinc-300 leading-relaxed mb-4">
+                            Le <strong class="text-white">MCP</strong> est un protocole ouvert lancé par Anthropic en novembre 2024. Il standardise la façon dont les modèles IA se connectent aux sources de données externes.
+                        </p>
+                        <p class="text-zinc-300 leading-relaxed">
+                            Grâce au MCP, Claude Code peut interroger une base PostgreSQL, récupérer des informations depuis Notion, ou contrôler un navigateur Chrome.
+                        </p>
+                    </div>
+                    <div class="glass-card rounded-xl p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                                <iconify-icon icon="lucide:zap" width="20" class="text-purple-400"></iconify-icon>
+                            </div>
+                            <h4 class="font-medium text-white">Agent Skills</h4>
+                        </div>
+                        <p class="text-zinc-300 leading-relaxed mb-6">
+                            Les <strong class="text-white">Skills</strong> sont des workflows réutilisables. Exemples :
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="glass-card rounded-xl p-4">
+                                <code class="text-purple-400 text-sm font-mono">/commit</code>
+                                <p class="text-zinc-400 text-sm mt-2">Analyse les changements et crée un commit Git</p>
+                            </div>
+                            <div class="glass-card rounded-xl p-4">
+                                <code class="text-purple-400 text-sm font-mono">/dream</code>
+                                <p class="text-zinc-400 text-sm mt-2">Consolide la mémoire de session</p>
+                            </div>
+                            <div class="glass-card rounded-xl p-4">
+                                <code class="text-purple-400 text-sm font-mono">/graphify</code>
+                                <p class="text-zinc-400 text-sm mt-2">Génère un knowledge graph</p>
+                            </div>
+                            <div class="glass-card rounded-xl p-4">
+                                <code class="text-purple-400 text-sm font-mono">/pdf</code>
+                                <p class="text-zinc-400 text-sm mt-2">Manipulation de fichiers PDF</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6 -->
+                <section id="comparaison" class="animate-fade-in" style="animation-delay: 0.5s;">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300 font-semibold">6</div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white">Comparaison avec les concurrents</h2>
+                    </div>
+                    <div class="glass-card rounded-xl overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="bg-white/5">
+                                        <th class="p-4 text-left font-medium text-zinc-300">Critère</th>
+                                        <th class="p-4 text-left font-medium text-purple-400">Claude Code</th>
+                                        <th class="p-4 text-left font-medium text-zinc-400">OpenAI Codex</th>
+                                        <th class="p-4 text-left font-medium text-zinc-400">GitHub Copilot</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-white/5">
+                                    <tr class="hover:bg-white/5 transition-colors">
+                                        <td class="p-4 text-zinc-400">Type</td>
+                                        <td class="p-4 text-white">Agent CLI local</td>
+                                        <td class="p-4 text-zinc-300">Agent cloud</td>
+                                        <td class="p-4 text-zinc-300">Extension IDE</td>
+                                    </tr>
+                                    <tr class="hover:bg-white/5 transition-colors">
+                                        <td class="p-4 text-zinc-400">Exécution de code</td>
+                                        <td class="p-4"><iconify-icon icon="lucide:check" class="text-emerald-400"></iconify-icon></td>
+                                        <td class="p-4"><iconify-icon icon="lucide:check" class="text-emerald-400"></iconify-icon></td>
+                                        <td class="p-4"><iconify-icon icon="lucide:x" class="text-red-400"></iconify-icon></td>
+                                    </tr>
+                                    <tr class="hover:bg-white/5 transition-colors">
+                                        <td class="p-4 text-zinc-400">Accès fichiers</td>
+                                        <td class="p-4"><iconify-icon icon="lucide:check" class="text-emerald-400"></iconify-icon></td>
+                                        <td class="p-4"><iconify-icon icon="lucide:check" class="text-emerald-400"></iconify-icon></td>
+                                        <td class="p-4 text-zinc-500">Limité</td>
+                                    </tr>
+                                    <tr class="hover:bg-white/5 transition-colors">
+                                        <td class="p-4 text-zinc-400">Extensibilité</td>
+                                        <td class="p-4 text-white">MCP + Skills</td>
+                                        <td class="p-4 text-zinc-300">Skills</td>
+                                        <td class="p-4 text-zinc-300">Extensions VS Code</td>
+                                    </tr>
+                                    <tr class="hover:bg-white/5 transition-colors">
+                                        <td class="p-4 text-zinc-400">Prix</td>
+                                        <td class="p-4 text-zinc-300">~20€/mois (Pro)</td>
+                                        <td class="p-4 text-zinc-300">~20$/mois (Plus)</td>
+                                        <td class="p-4 text-zinc-300">~10$/mois</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7 -->
+                <section id="utilisation" class="animate-fade-in" style="animation-delay: 0.6s;">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300 font-semibold">7</div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white">Mon utilisation personnelle</h2>
+                    </div>
+                    <div class="glass-card-highlight border-l-4 border-purple-500 rounded-r-xl p-8">
+                        <p class="text-zinc-300 leading-relaxed mb-6">
+                            J'utilise Claude Code quotidiennement. C'est le coeur de mon système <strong class="text-white">"Second Brain"</strong> ou <strong class="text-white">AIOS</strong> (Agent Operating System).
+                        </p>
+                        <h4 class="font-medium text-white mb-4">Ce que j'ai mis en place :</h4>
+                        <ul class="space-y-4 text-zinc-300">
+                            <li class="flex gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:brain" width="18" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <span><strong class="text-white">Skill Dream</strong> — Consolidation automatique de la mémoire toutes les 24h.</span>
+                            </li>
+                            <li class="flex gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:network" width="18" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <span><strong class="text-white">Skill Graphify</strong> — Génération de knowledge graphs navigables.</span>
+                            </li>
+                            <li class="flex gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:terminal" width="18" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <span><strong class="text-white">Commandes personnalisées</strong> — /prime, /daily-brief, /audit-deck.</span>
+                            </li>
+                            <li class="flex gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:calendar" width="18" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <span><strong class="text-white">Veille automatisée</strong> — Résumé des actualités IA chaque lundi.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Section 8 -->
+                <section id="avenir" class="animate-fade-in" style="animation-delay: 0.7s;">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300 font-semibold">8</div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white">Perspectives d'avenir</h2>
+                    </div>
+                    <div class="glass-card rounded-xl p-8">
+                        <p class="text-zinc-300 leading-relaxed mb-6">
+                            L'évolution de Claude Code s'inscrit dans une tendance : <strong class="text-white">le passage des chatbots aux agents exécutifs</strong>.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="glass-card rounded-xl p-5">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center mb-3">
+                                    <iconify-icon icon="lucide:users" width="20" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <h5 class="font-medium text-white mb-2">Systèmes multi-agents</h5>
+                                <p class="text-sm text-zinc-400">Équipes d'agents spécialisés collaborant sur des projets complexes.</p>
+                            </div>
+                            <div class="glass-card rounded-xl p-5">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center mb-3">
+                                    <iconify-icon icon="lucide:shield" width="20" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <h5 class="font-medium text-white mb-2">Gouvernance renforcée</h5>
+                                <p class="text-sm text-zinc-400">Cadres d'audit et de contrôle pour les agents autonomes.</p>
+                            </div>
+                            <div class="glass-card rounded-xl p-5">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center mb-3">
+                                    <iconify-icon icon="lucide:puzzle" width="20" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <h5 class="font-medium text-white mb-2">Intégration native</h5>
+                                <p class="text-sm text-zinc-400">Agents intégrés dans les IDEs, navigateurs et OS.</p>
+                            </div>
+                            <div class="glass-card rounded-xl p-5">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center mb-3">
+                                    <iconify-icon icon="lucide:graduation-cap" width="20" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <h5 class="font-medium text-white mb-2">Nouveaux métiers</h5>
+                                <p class="text-sm text-zinc-400">"Agent Architect" ou "Prompt Engineer spécialisé".</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 9 -->
+                <section id="conclusion" class="animate-fade-in" style="animation-delay: 0.8s;">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300 font-semibold">9</div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white">Conclusion</h2>
+                    </div>
+                    <div class="glass-card rounded-xl p-8">
+                        <div class="space-y-4 text-zinc-300 leading-relaxed">
+                            <p>
+                                Claude Code représente une <strong class="text-white">rupture dans la façon dont nous développons des logiciels</strong>. En passant d'un assistant qui suggère à un agent qui exécute, Anthropic a créé un outil qui augmente considérablement la productivité.
+                            </p>
+                            <p>
+                                Plus qu'un simple outil de codage, Claude Code devient une <strong class="text-white">plateforme d'automatisation personnelle</strong> grâce à son écosystème de Skills et MCP.
+                            </p>
+                            <p>
+                                Pour les développeurs et les entreprises, la question n'est plus de savoir <em>si</em> ils vont adopter ces outils, mais <em>quand</em> et <em>comment</em>.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Sources -->
+            <section class="mt-12 animate-fade-in" style="animation-delay: 0.9s;">
+                <div class="glass-card rounded-xl p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <iconify-icon icon="lucide:bookmark" width="20" class="text-purple-400"></iconify-icon>
+                        </div>
+                        <h3 class="font-semibold text-lg text-white">Sources et références</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm">
+                        <li>
+                            <a href="https://www.hoko.team/blog/claude-code-strategie-anthropic-entreprises-2026" target="_blank" class="text-zinc-400 hover:text-purple-300 transition-colors flex items-center gap-2">
+                                <iconify-icon icon="lucide:external-link" width="14"></iconify-icon>
+                                Hoko Blog — Claude Code : La stratégie d'Anthropic en 2026
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.lemagit.fr/actualites/366641230/Anthropic-gere-desormais-linfrastructure-pour-les-agents-IA" target="_blank" class="text-zinc-400 hover:text-purple-300 transition-colors flex items-center gap-2">
+                                <iconify-icon icon="lucide:external-link" width="14"></iconify-icon>
+                                LeMagIT — Anthropic gère l'infrastructure pour les agents IA
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://siliconangle.com/2026/04/08/anthropic-launches-claude-managed-agents-speed-ai-agent-development/" target="_blank" class="text-zinc-400 hover:text-purple-300 transition-colors flex items-center gap-2">
+                                <iconify-icon icon="lucide:external-link" width="14"></iconify-icon>
+                                SiliconANGLE — Anthropic launches Claude Managed Agents
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://en.wikipedia.org/wiki/Claude_(language_model)" target="_blank" class="text-zinc-400 hover:text-purple-300 transition-colors flex items-center gap-2">
+                                <iconify-icon icon="lucide:external-link" width="14"></iconify-icon>
+                                Wikipedia — Claude (language model)
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://juwa.co/blog/actualites-tendances-ia/actu-ia-2026-comment-les-agents-autonomes-vont-transformer-votre-pme/" target="_blank" class="text-zinc-400 hover:text-purple-300 transition-colors flex items-center gap-2">
+                                <iconify-icon icon="lucide:external-link" width="14"></iconify-icon>
+                                Juwa — Comment les agents autonomes transforment les PME
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-white/5">
+        <div class="max-w-4xl mx-auto text-center text-zinc-500 text-sm">
+            Portfolio BTS SIO SLAM — Tamyme KHERRADJ — Session 2026
+        </div>
+    </footer>
+
+</body>
+</html>

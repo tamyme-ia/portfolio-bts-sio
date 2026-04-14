@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio BTS SIO SLAM - Tamyme KHERRADJ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+
+        /* LED Line Effect - Centered - Background */
+        .led-line {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg,
+                transparent 0%,
+                rgba(168, 85, 247, 0.5) 10%,
+                rgba(168, 85, 247, 0.9) 30%,
+                rgba(192, 132, 252, 1) 50%,
+                rgba(168, 85, 247, 0.9) 70%,
+                rgba(168, 85, 247, 0.5) 90%,
+                transparent 100%
+            );
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .led-line::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 0;
+            bottom: 0;
+            width: 33px;
+            background: linear-gradient(180deg,
+                transparent 0%,
+                rgba(168, 85, 247, 0.15) 10%,
+                rgba(168, 85, 247, 0.4) 30%,
+                rgba(192, 132, 252, 0.6) 50%,
+                rgba(168, 85, 247, 0.4) 70%,
+                rgba(168, 85, 247, 0.15) 90%,
+                transparent 100%
+            );
+            filter: blur(12px);
+        }
+
+        .led-line::after {
+            content: '';
+            position: absolute;
+            left: -50px;
+            top: 0;
+            bottom: 0;
+            width: 103px;
+            background: linear-gradient(180deg,
+                transparent 0%,
+                rgba(168, 85, 247, 0.08) 15%,
+                rgba(168, 85, 247, 0.2) 40%,
+                rgba(192, 132, 252, 0.25) 50%,
+                rgba(168, 85, 247, 0.2) 60%,
+                rgba(168, 85, 247, 0.08) 85%,
+                transparent 100%
+            );
+            filter: blur(30px);
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(168, 85, 247, 0.3);
+            box-shadow: 0 8px 32px rgba(168, 85, 247, 0.1);
+        }
+
+        .glass-card-highlight {
+            background: rgba(168, 85, 247, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .glass-card-highlight:hover {
+            background: rgba(168, 85, 247, 0.08);
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 8px 32px rgba(168, 85, 247, 0.15);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        .animate-in { animation: fadeIn 0.6s ease-out forwards; }
+        .animate-glow { animation: glow 3s ease-in-out infinite; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* Background Gradient */
+        .bg-gradient-radial {
+            background: radial-gradient(ellipse at 50% 0%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+                        radial-gradient(ellipse at 20% 80%, rgba(192, 132, 252, 0.08) 0%, transparent 40%);
+        }
+
+        /* Project Row Hover */
+        .project-row {
+            transition: all 0.2s ease;
+        }
+        .project-row:hover {
+            background: rgba(168, 85, 247, 0.08);
+            padding-left: 1.5rem;
+        }
+
+        /* Stat Card Glow */
+        .stat-glow {
+            position: relative;
+        }
+        .stat-glow::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), transparent, rgba(139, 92, 246, 0.2));
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .stat-glow:hover::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen bg-gradient-radial">
+
+    <!-- LED Line -->
+    <div class="led-line animate-glow hidden lg:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="text-xl font-semibold bg-gradient-to-r from-purple-400 to-violet-400 bg-clip-text text-transparent">Tamyme</a>
+            <div class="hidden md:flex items-center gap-8 text-sm text-zinc-400">
+                <a href="#about" class="hover:text-purple-400 transition-colors">Profil</a>
+                <a href="#skills" class="hover:text-purple-400 transition-colors">Compétences</a>
+                <a href="#stages" class="hover:text-purple-400 transition-colors">Stages</a>
+                <a href="#projects" class="hover:text-purple-400 transition-colors">Projets</a>
+                <a href="#veille" class="hover:text-purple-400 transition-colors">Veille</a>
+            </div>
+            <a href="#contact" class="px-4 py-2 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 rounded-lg text-sm font-medium transition-all shadow-lg shadow-purple-500/20">
+                Contact
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-32 pb-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-12">
+                <div class="lg:max-w-xl animate-in">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 glass-card rounded-full text-purple-300 text-sm mb-6">
+                        <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                        BTS SIO SLAM — Session 2026
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                        Développeur<br>
+                        <span class="bg-gradient-to-r from-purple-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">Full-Stack</span>
+                    </h1>
+                    <p class="text-lg text-zinc-400 mb-8">
+                        Passionné par le développement web et l'intelligence artificielle. Je crée des solutions automatisées et des agents IA.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#stages" class="px-6 py-3 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 rounded-lg font-medium transition-all flex items-center gap-2 shadow-lg shadow-purple-500/25">
+                            Mes réalisations
+                            <iconify-icon icon="lucide:arrow-down" width="18"></iconify-icon>
+                        </a>
+                        <a href="#contact" class="px-6 py-3 glass-card rounded-lg font-medium hover:bg-white/10">
+                            Me contacter
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 animate-in delay-2">
+                    <div class="glass-card stat-glow rounded-xl p-6">
+                        <iconify-icon icon="lucide:briefcase" width="24" class="text-purple-400 mb-3"></iconify-icon>
+                        <div class="text-3xl font-bold bg-gradient-to-r from-white to-zinc-300 bg-clip-text text-transparent">2</div>
+                        <div class="text-sm text-zinc-500">Stages</div>
+                    </div>
+                    <div class="glass-card stat-glow rounded-xl p-6">
+                        <iconify-icon icon="lucide:code" width="24" class="text-purple-400 mb-3"></iconify-icon>
+                        <div class="text-3xl font-bold bg-gradient-to-r from-white to-zinc-300 bg-clip-text text-transparent">6</div>
+                        <div class="text-sm text-zinc-500">Compétences E4</div>
+                    </div>
+                    <div class="glass-card stat-glow rounded-xl p-6">
+                        <iconify-icon icon="lucide:cpu" width="24" class="text-purple-400 mb-3"></iconify-icon>
+                        <div class="text-3xl font-bold bg-gradient-to-r from-white to-zinc-300 bg-clip-text text-transparent">8+</div>
+                        <div class="text-sm text-zinc-500">Projets IA</div>
+                    </div>
+                    <div class="glass-card stat-glow rounded-xl p-6">
+                        <iconify-icon icon="lucide:graduation-cap" width="24" class="text-purple-400 mb-3"></iconify-icon>
+                        <div class="text-3xl font-bold bg-gradient-to-r from-white to-zinc-300 bg-clip-text text-transparent">2026</div>
+                        <div class="text-sm text-zinc-500">Session BTS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-sm text-purple-400 font-medium mb-2">À PROPOS</h2>
+            <h3 class="text-3xl font-bold mb-8">Qui suis-je ?</h3>
+
+            <div class="glass-card-highlight rounded-2xl p-8 max-w-3xl">
+                <p class="text-xl text-zinc-200 mb-4 leading-relaxed">
+                    Développeur fullstack en formation, passionné par l'IA et l'innovation technologique.
+                </p>
+                <p class="text-zinc-400 leading-relaxed">
+                    Au-delà de mon BTS SIO SLAM au Lycée Jean Villar, je me forme en autonomie à l'IA générative, au prompt engineering et à l'automatisation avec des agents intelligents.
+                </p>
+                <div class="flex gap-6 mt-8 pt-6 border-t border-white/10">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-purple-400">2</div>
+                        <div class="text-xs text-zinc-500">Stages</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-purple-400">6</div>
+                        <div class="text-xs text-zinc-500">Compétences</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-purple-400">8+</div>
+                        <div class="text-xs text-zinc-500">Projets IA</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-sm text-purple-400 font-medium mb-2">COMPÉTENCES</h2>
+            <h3 class="text-3xl font-bold mb-8">Stack technique</h3>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card rounded-xl p-6">
+                    <iconify-icon icon="lucide:monitor" width="32" class="text-purple-400 mb-4"></iconify-icon>
+                    <h4 class="font-semibold mb-3">Full-Stack</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-zinc-400">HTML/CSS</span>
+                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-zinc-400">JavaScript</span>
+                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-zinc-400">React</span>
+                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-zinc-400">PHP/Symfony</span>
+                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-zinc-400">Node.js</span>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl p-6">
+                    <iconify-icon icon="lucide:database" width="32" class="text-purple-400 mb-4"></iconify-icon>
+                    <h4 class="font-semibold mb-3">Base de données</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-zinc-400">MySQL</span>
+                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-zinc-400">PostgreSQL</span>
+                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-zinc-400">Supabase</span>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl p-6">
+                    <iconify-icon icon="lucide:git-branch" width="32" class="text-purple-400 mb-4"></iconify-icon>
+                    <h4 class="font-semibold mb-3">Gestion de projet</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-zinc-400">Git/GitHub</span>
+                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-zinc-400">Kanban</span>
+                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-zinc-400">Jira</span>
+                        <span class="px-2 py-1 bg-white/5 rounded text-xs text-zinc-400">Notion</span>
+                    </div>
+                </div>
+                <div class="glass-card-highlight rounded-xl p-6">
+                    <iconify-icon icon="lucide:sparkles" width="32" class="text-purple-400 mb-4"></iconify-icon>
+                    <h4 class="font-semibold mb-3">Intelligence Artificielle</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-purple-500/20 rounded text-xs text-purple-300">Prompt Engineering</span>
+                        <span class="px-2 py-1 bg-purple-500/20 rounded text-xs text-purple-300">n8n</span>
+                        <span class="px-2 py-1 bg-purple-500/20 rounded text-xs text-purple-300">Agents IA</span>
+                        <span class="px-2 py-1 bg-purple-500/20 rounded text-xs text-purple-300">API LLM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stages -->
+    <section id="stages" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-sm text-purple-400 font-medium mb-2">EXPÉRIENCE</h2>
+            <h3 class="text-3xl font-bold mb-8">Stages en entreprise</h3>
+
+            <div class="space-y-8">
+                <!-- Baoba -->
+                <div class="glass-card-highlight rounded-2xl p-8">
+                    <div class="flex flex-wrap justify-between items-start gap-4 mb-6">
+                        <div>
+                            <span class="inline-block px-3 py-1 bg-purple-500/30 text-purple-300 rounded-full text-xs font-medium mb-3">2ème année</span>
+                            <h4 class="text-2xl font-bold">Baoba Open Business Agriculture</h4>
+                            <p class="text-zinc-400">Développeur Full-Stack / Consultant IA</p>
+                        </div>
+                        <span class="text-sm text-zinc-400 glass-card px-4 py-2 rounded-full">19/01 → 06/03/2026 (7 semaines)</span>
+                    </div>
+
+                    <!-- Missions Cards -->
+                    <div class="space-y-4 mb-6">
+                        <!-- Testing applicatif -->
+                        <div class="glass-card rounded-xl p-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:test-tube" width="20" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h5 class="font-semibold">Testing applicatif</h5>
+                                        <span class="text-xs text-zinc-500">19/01/2026 → 06/03/2026</span>
+                                    </div>
+                                    <ul class="text-sm text-zinc-400 mb-3 space-y-1">
+                                        <li>• Tests d'intégration et fonctionnels</li>
+                                        <li>• Validation avant déploiement</li>
+                                    </ul>
+                                    <div class="flex flex-wrap gap-2 mb-2">
+                                        <span class="text-xs bg-white/10 px-2 py-0.5 rounded">PHPUnit</span>
+                                        <span class="text-xs bg-white/10 px-2 py-0.5 rounded">Cypress</span>
+                                    </div>
+                                    <p class="text-xs text-zinc-500">Documents : rapports de tests, captures</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- IA Support Client -->
+                        <div class="glass-card rounded-xl p-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:bot" width="20" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h5 class="font-semibold">IA Support Client</h5>
+                                        <span class="text-xs text-zinc-500">19/01/2026 → 06/03/2026</span>
+                                    </div>
+                                    <ul class="text-sm text-zinc-400 mb-3 space-y-1">
+                                        <li>• Agent IA pour automatiser le support</li>
+                                        <li>• Réponses automatiques aux demandes</li>
+                                    </ul>
+                                    <div class="flex flex-wrap gap-2 mb-2">
+                                        <span class="text-xs bg-white/10 px-2 py-0.5 rounded">IA générative</span>
+                                        <span class="text-xs bg-white/10 px-2 py-0.5 rounded">API</span>
+                                    </div>
+                                    <p class="text-xs text-zinc-500">Documents : documentation, démo</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Automatisation Jira → Notion -->
+                        <div class="glass-card rounded-xl p-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:refresh-cw" width="20" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h5 class="font-semibold">Automatisation Jira → Notion</h5>
+                                        <span class="text-xs text-zinc-500">19/01/2026 → 06/03/2026</span>
+                                    </div>
+                                    <ul class="text-sm text-zinc-400 mb-3 space-y-1">
+                                        <li>• Synchronisation des tickets</li>
+                                        <li>• Simplification du workflow équipe</li>
+                                    </ul>
+                                    <div class="flex flex-wrap gap-2 mb-2">
+                                        <span class="text-xs bg-white/10 px-2 py-0.5 rounded">API Jira</span>
+                                        <span class="text-xs bg-white/10 px-2 py-0.5 rounded">API Notion</span>
+                                    </div>
+                                    <p class="text-xs text-zinc-500">Documents : workflow, captures</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Conseil en IA -->
+                        <div class="glass-card rounded-xl p-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:lightbulb" width="20" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h5 class="font-semibold">Conseil en IA</h5>
+                                        <span class="text-xs text-zinc-500">19/01/2026 → 06/03/2026</span>
+                                    </div>
+                                    <ul class="text-sm text-zinc-400 mb-3 space-y-1">
+                                        <li>• Accompagnement équipe sur outils IA</li>
+                                        <li>• Recommandations et formations</li>
+                                    </ul>
+                                    <div class="flex flex-wrap gap-2 mb-2">
+                                        <span class="text-xs bg-white/10 px-2 py-0.5 rounded">Prompt Engineering</span>
+                                        <span class="text-xs bg-white/10 px-2 py-0.5 rounded">Formation</span>
+                                    </div>
+                                    <p class="text-xs text-zinc-500">Documents : présentations, guides</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">C1</span>
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">C2</span>
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">C4</span>
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">C5</span>
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">C6</span>
+                        </div>
+                        <a href="images/attestation-baoba.pdf" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 rounded-lg text-sm font-medium transition-all shadow-lg shadow-purple-500/20">
+                            <iconify-icon icon="lucide:file-text" width="16"></iconify-icon>
+                            Attestation de stage
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Fiesta -->
+                <div class="glass-card-highlight rounded-2xl p-8">
+                    <div class="flex flex-wrap justify-between items-start gap-4 mb-6">
+                        <div>
+                            <span class="inline-block px-3 py-1 bg-purple-500/30 text-purple-300 rounded-full text-xs font-medium mb-3">1ère année</span>
+                            <h4 class="text-2xl font-bold">Fiesta Informatique</h4>
+                            <p class="text-zinc-400">Développeur Full-Stack</p>
+                        </div>
+                        <span class="text-sm text-zinc-400 glass-card px-4 py-2 rounded-full">28/04 → 25/06/2025 (10 semaines)</span>
+                    </div>
+
+                    <!-- Missions Cards -->
+                    <div class="space-y-4 mb-6">
+                        <!-- Agent IA n8n -->
+                        <div class="glass-card rounded-xl p-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="simple-icons:n8n" width="20" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h5 class="font-semibold">Agent IA avec n8n</h5>
+                                        <span class="text-xs text-zinc-500">28/04/2025 → 25/06/2025</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-400 mb-3">Automatisation des comptes rendus d'activité</p>
+                                    <div class="flex flex-wrap gap-2 mb-2">
+                                        <span class="text-xs bg-white/10 px-2 py-0.5 rounded">n8n</span>
+                                        <span class="text-xs bg-white/10 px-2 py-0.5 rounded">API</span>
+                                        <span class="text-xs bg-white/10 px-2 py-0.5 rounded">Workflows</span>
+                                    </div>
+                                    <p class="text-xs text-zinc-500">Documents : captures workflow, documentation</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Développement Backend -->
+                        <div class="glass-card rounded-xl p-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:server" width="20" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h5 class="font-semibold">Développement Backend</h5>
+                                        <span class="text-xs text-zinc-500">28/04/2025 → 25/06/2025</span>
+                                    </div>
+                                    <ul class="text-sm text-zinc-400 mb-3 space-y-1">
+                                        <li>• Système de notifications</li>
+                                        <li>• Gestion des bannières avec interface admin</li>
+                                        <li>• Gestion des codes promotionnels</li>
+                                    </ul>
+                                    <div class="flex flex-wrap gap-2 mb-2">
+                                        <span class="text-xs bg-white/10 px-2 py-0.5 rounded">PHP/Symfony</span>
+                                        <span class="text-xs bg-white/10 px-2 py-0.5 rounded">MySQL</span>
+                                    </div>
+                                    <p class="text-xs text-zinc-500">Documents : code source, captures, tests</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Gestion Git -->
+                        <div class="glass-card rounded-xl p-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <iconify-icon icon="lucide:git-branch" width="20" class="text-purple-400"></iconify-icon>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h5 class="font-semibold">Gestion de projet Git/GitHub</h5>
+                                        <span class="text-xs text-zinc-500">28/04/2025 → 25/06/2025</span>
+                                    </div>
+                                    <ul class="text-sm text-zinc-400 mb-3 space-y-1">
+                                        <li>• GitHub Projects (Kanban)</li>
+                                        <li>• Branches, pull requests, code reviews</li>
+                                    </ul>
+                                    <div class="flex flex-wrap gap-2 mb-2">
+                                        <span class="text-xs bg-white/10 px-2 py-0.5 rounded">Git/GitHub</span>
+                                        <span class="text-xs bg-white/10 px-2 py-0.5 rounded">Kanban</span>
+                                    </div>
+                                    <p class="text-xs text-zinc-500">Documents : historique commits, screenshots</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">C1</span>
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">C4</span>
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">C5</span>
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">C6</span>
+                        </div>
+                        <a href="images/attestation-fiesta.pdf" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 rounded-lg text-sm font-medium transition-all shadow-lg shadow-purple-500/20">
+                            <iconify-icon icon="lucide:file-text" width="16"></iconify-icon>
+                            Attestation de stage
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-sm text-purple-400 font-medium mb-2">RÉALISATIONS</h2>
+            <h3 class="text-3xl font-bold mb-8">Projets</h3>
+
+            <div class="glass-card rounded-2xl overflow-hidden divide-y divide-white/5">
+                <!-- City Events -->
+                <a href="projet-city-events.html" class="project-row flex items-center justify-between p-5 group">
+                    <div class="flex items-center gap-4">
+                        <iconify-icon icon="lucide:calendar" width="20" class="text-purple-400"></iconify-icon>
+                        <div>
+                            <span class="font-medium group-hover:text-purple-300 transition-colors">City Events</span>
+                            <span class="text-zinc-500 text-sm ml-3">Application web de gestion d'événements municipaux</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-2 py-0.5 bg-purple-500/20 text-purple-400 rounded text-xs">PPE</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">Symfony</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">MySQL</span>
+                        <iconify-icon icon="lucide:arrow-right" width="16" class="text-zinc-600 group-hover:text-purple-400 transition-colors"></iconify-icon>
+                    </div>
+                </a>
+
+                <!-- DocVerify -->
+                <a href="docverify.html" class="project-row flex items-center justify-between p-5 group">
+                    <div class="flex items-center gap-4">
+                        <iconify-icon icon="lucide:file-check" width="20" class="text-purple-400"></iconify-icon>
+                        <div>
+                            <span class="font-medium group-hover:text-purple-300 transition-colors">DocVerify IA</span>
+                            <span class="text-zinc-500 text-sm ml-3">Vérification automatique de documents commerciaux</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded text-xs">Client</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">HTML/CSS/JS</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">API IA</span>
+                        <iconify-icon icon="lucide:arrow-right" width="16" class="text-zinc-600 group-hover:text-purple-400 transition-colors"></iconify-icon>
+                    </div>
+                </a>
+
+                <!-- IA Vocal -->
+                <a href="https://ia-receptioniste.tamyme.cloud/" target="_blank" class="project-row flex items-center justify-between p-5 group">
+                    <div class="flex items-center gap-4">
+                        <iconify-icon icon="lucide:mic" width="20" class="text-purple-400"></iconify-icon>
+                        <div>
+                            <span class="font-medium group-hover:text-purple-300 transition-colors">IA Vocal</span>
+                            <span class="text-zinc-500 text-sm ml-3">Agents IA vocaux pour répondre au téléphone</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-2 py-0.5 bg-zinc-500/20 text-zinc-400 rounded text-xs">Personnel</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">n8n</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">Eleven Labs</span>
+                        <iconify-icon icon="lucide:external-link" width="16" class="text-zinc-600 group-hover:text-purple-400 transition-colors"></iconify-icon>
+                    </div>
+                </a>
+
+                <!-- HORIZON -->
+                <a href="https://horizon-consulting.eu/" target="_blank" class="project-row flex items-center justify-between p-5 group">
+                    <div class="flex items-center gap-4">
+                        <iconify-icon icon="lucide:briefcase" width="20" class="text-purple-400"></iconify-icon>
+                        <div>
+                            <span class="font-medium group-hover:text-purple-300 transition-colors">HORIZON Consulting</span>
+                            <span class="text-zinc-500 text-sm ml-3">Landing page cabinet de consulting IA</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-2 py-0.5 bg-zinc-500/20 text-zinc-400 rounded text-xs">Personnel</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">HTML/CSS</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">JavaScript</span>
+                        <iconify-icon icon="lucide:external-link" width="16" class="text-zinc-600 group-hover:text-purple-400 transition-colors"></iconify-icon>
+                    </div>
+                </a>
+
+                <!-- Second Brain -->
+                <a href="projet-second-brain.html" class="project-row flex items-center justify-between p-5 group">
+                    <div class="flex items-center gap-4">
+                        <iconify-icon icon="lucide:brain" width="20" class="text-purple-400"></iconify-icon>
+                        <div>
+                            <span class="font-medium group-hover:text-purple-300 transition-colors">Second Brain</span>
+                            <span class="text-zinc-500 text-sm ml-3">Système "2ème cerveau" avec Knowledge Graph</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-2 py-0.5 bg-zinc-500/20 text-zinc-400 rounded text-xs">Personnel</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">Claude Code</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">Obsidian</span>
+                        <iconify-icon icon="lucide:arrow-right" width="16" class="text-zinc-600 group-hover:text-purple-400 transition-colors"></iconify-icon>
+                    </div>
+                </a>
+
+                <!-- Agent Support -->
+                <a href="projet-support-client.html" class="project-row flex items-center justify-between p-5 group">
+                    <div class="flex items-center gap-4">
+                        <iconify-icon icon="lucide:headphones" width="20" class="text-purple-400"></iconify-icon>
+                        <div>
+                            <span class="font-medium group-hover:text-purple-300 transition-colors">Agent Support</span>
+                            <span class="text-zinc-500 text-sm ml-3">Agent IA automatisant les réponses utilisateurs</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-2 py-0.5 bg-purple-500/20 text-purple-400 rounded text-xs">Stage</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">n8n</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">RAG</span>
+                        <iconify-icon icon="lucide:arrow-right" width="16" class="text-zinc-600 group-hover:text-purple-400 transition-colors"></iconify-icon>
+                    </div>
+                </a>
+
+                <!-- Jira Notion -->
+                <a href="projet-jira-notion.html" class="project-row flex items-center justify-between p-5 group">
+                    <div class="flex items-center gap-4">
+                        <iconify-icon icon="lucide:refresh-cw" width="20" class="text-purple-400"></iconify-icon>
+                        <div>
+                            <span class="font-medium group-hover:text-purple-300 transition-colors">Jira → Notion</span>
+                            <span class="text-zinc-500 text-sm ml-3">Synchronisation automatique des tickets</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-2 py-0.5 bg-purple-500/20 text-purple-400 rounded text-xs">Stage</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">n8n</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">API</span>
+                        <iconify-icon icon="lucide:arrow-right" width="16" class="text-zinc-600 group-hover:text-purple-400 transition-colors"></iconify-icon>
+                    </div>
+                </a>
+
+                <!-- Agent Email -->
+                <a href="projet-email-agent.html" class="project-row flex items-center justify-between p-5 group">
+                    <div class="flex items-center gap-4">
+                        <iconify-icon icon="lucide:mail" width="20" class="text-purple-400"></iconify-icon>
+                        <div>
+                            <span class="font-medium group-hover:text-purple-300 transition-colors">Agent Email IA</span>
+                            <span class="text-zinc-500 text-sm ml-3">Tri et réponses automatiques aux emails</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-2 py-0.5 bg-zinc-500/20 text-zinc-400 rounded text-xs">Personnel</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">n8n</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">OpenAI</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">Gmail</span>
+                        <iconify-icon icon="lucide:arrow-right" width="16" class="text-zinc-600 group-hover:text-purple-400 transition-colors"></iconify-icon>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Veille -->
+    <section id="veille" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-sm text-purple-400 font-medium mb-2">VEILLE TECHNOLOGIQUE</h2>
+            <h3 class="text-3xl font-bold mb-2">Intelligence Artificielle & Agents IA</h3>
+            <p class="text-zinc-400 mb-8">Comment les agents autonomes transforment le développement logiciel</p>
+
+            <!-- Méthodologie -->
+            <div class="glass-card rounded-xl p-6 mb-8">
+                <div class="flex items-start gap-4">
+                    <iconify-icon icon="lucide:bot" width="24" class="text-purple-400 flex-shrink-0 mt-1"></iconify-icon>
+                    <div>
+                        <h4 class="font-semibold mb-2">Ma méthodologie de veille</h4>
+                        <p class="text-zinc-400">J'ai créé une <strong class="text-white">automatisation dans mon système Claude Code</strong> qui, chaque lundi matin, génère un résumé des actualités IA de la semaine précédente.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Article principal -->
+            <a href="veille-claude-code.html" class="block glass-card-highlight rounded-xl p-6 mb-8 group">
+                <div class="flex items-start gap-4">
+                    <div class="w-16 h-16 bg-purple-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <iconify-icon icon="lucide:file-text" width="32" class="text-purple-400"></iconify-icon>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-2 py-0.5 bg-purple-500/20 text-purple-400 rounded text-xs">Article complet</span>
+                            <span class="text-xs text-zinc-500">8 min de lecture</span>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2 group-hover:text-purple-300 transition-colors">Claude Code : L'agent IA qui révolutionne le développement logiciel</h4>
+                        <p class="text-sm text-zinc-400">Analyse complète de l'outil d'Anthropic : fonctionnement, historique, adoption, écosystème MCP/Skills, comparaison avec les concurrents.</p>
+                    </div>
+                    <iconify-icon icon="lucide:arrow-right" width="24" class="text-zinc-500 group-hover:text-purple-400 transition-colors"></iconify-icon>
+                </div>
+            </a>
+
+            <!-- Tendances -->
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="glass-card rounded-xl p-6">
+                    <h4 class="font-semibold mb-4 flex items-center gap-2">
+                        <iconify-icon icon="lucide:trending-up" width="20" class="text-purple-400"></iconify-icon>
+                        Tendances identifiées
+                    </h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-sm">
+                            <iconify-icon icon="lucide:check" width="16" class="text-emerald-400"></iconify-icon>
+                            <span><strong class="text-white">Agents de codage</strong> — Claude Code, OpenAI Codex</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <iconify-icon icon="lucide:check" width="16" class="text-emerald-400"></iconify-icon>
+                            <span><strong class="text-white">Systèmes multi-agents</strong> — Collaboration d'agents</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <iconify-icon icon="lucide:check" width="16" class="text-emerald-400"></iconify-icon>
+                            <span><strong class="text-white">MCP</strong> — Standard de connexion IA/données</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-sm">
+                            <iconify-icon icon="lucide:check" width="16" class="text-emerald-400"></iconify-icon>
+                            <span><strong class="text-white">ROI prouvé</strong> — 1,8€ pour 1€ investi</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="glass-card rounded-xl p-6">
+                    <h4 class="font-semibold mb-4 flex items-center gap-2">
+                        <iconify-icon icon="lucide:calendar" width="20" class="text-purple-400"></iconify-icon>
+                        Timeline Claude Code
+                    </h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex gap-3"><span class="text-zinc-500 font-mono w-12">02/25</span> Lancement en preview</li>
+                        <li class="flex gap-3"><span class="text-zinc-500 font-mono w-12">05/25</span> Disponibilité générale + Claude 4</li>
+                        <li class="flex gap-3"><span class="text-zinc-500 font-mono w-12">11/24</span> MCP lancé</li>
+                        <li class="flex gap-3"><span class="text-zinc-500 font-mono w-12">01/26</span> Agent Skills</li>
+                        <li class="flex gap-3"><span class="text-zinc-500 font-mono w-12">04/26</span> Managed Agents</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Sources -->
+            <h4 class="font-semibold mb-4 flex items-center gap-2">
+                <iconify-icon icon="lucide:bookmark" width="20" class="text-zinc-400"></iconify-icon>
+                Sources
+            </h4>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
+                <a href="https://www.hoko.team/blog/claude-code-strategie-anthropic-entreprises-2026" target="_blank" class="flex items-center justify-between p-3 glass-card rounded-lg text-sm hover:bg-white/5 transition-colors">
+                    <span class="text-zinc-300">Hoko — Claude Code stratégie 2026</span>
+                    <iconify-icon icon="lucide:external-link" width="14" class="text-zinc-500"></iconify-icon>
+                </a>
+                <a href="https://openai.com/index/introducing-codex/" target="_blank" class="flex items-center justify-between p-3 glass-card rounded-lg text-sm hover:bg-white/5 transition-colors">
+                    <span class="text-zinc-300">OpenAI — Introducing Codex</span>
+                    <iconify-icon icon="lucide:external-link" width="14" class="text-zinc-500"></iconify-icon>
+                </a>
+                <a href="https://www.lemagit.fr/actualites/366641230/Anthropic-gere-desormais-linfrastructure-pour-les-agents-IA" target="_blank" class="flex items-center justify-between p-3 glass-card rounded-lg text-sm hover:bg-white/5 transition-colors">
+                    <span class="text-zinc-300">LeMagIT — Anthropic Managed Agents</span>
+                    <iconify-icon icon="lucide:external-link" width="14" class="text-zinc-500"></iconify-icon>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compétences E4 -->
+    <section id="competences" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-sm text-purple-400 font-medium mb-2">RÉFÉRENTIEL E5</h2>
+                    <h3 class="text-3xl font-bold">Compétences mobilisées</h3>
+                </div>
+                <a href="images/tableau-synthese-competences.pdf" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 rounded-lg text-sm font-medium transition-all shadow-lg shadow-purple-500/20">
+                    <iconify-icon icon="lucide:download" width="16"></iconify-icon>
+                    Tableau de synthèse
+                </a>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden">
+                <div class="grid grid-cols-2 gap-4 p-4 bg-white/5 border-b border-white/10 font-medium">
+                    <span>Compétence</span>
+                    <span>Réalisations (Stages + TP)</span>
+                </div>
+                <div class="divide-y divide-white/5">
+                    <div class="grid grid-cols-2 gap-4 p-4 hover:bg-white/5 transition-colors">
+                        <span class="flex items-center gap-2"><iconify-icon icon="lucide:folder" width="16" class="text-purple-400"></iconify-icon> C1 — Gérer le patrimoine informatique</span>
+                        <span class="text-zinc-400">Git/GitHub, Jira/Notion • PPE City Event, Symphonie+Api, PPE 3</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 p-4 hover:bg-white/5 transition-colors">
+                        <span class="flex items-center gap-2"><iconify-icon icon="lucide:headphones" width="16" class="text-purple-400"></iconify-icon> C2 — Répondre aux incidents</span>
+                        <span class="text-zinc-400">IA Support Client (Baoba)</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 p-4 hover:bg-white/5 transition-colors">
+                        <span class="flex items-center gap-2"><iconify-icon icon="lucide:globe" width="16" class="text-purple-400"></iconify-icon> C3 — Présence en ligne</span>
+                        <span class="text-zinc-400">Site IA vocales, Portfolio • TP Site vitrine LEGO</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 p-4 hover:bg-white/5 transition-colors">
+                        <span class="flex items-center gap-2"><iconify-icon icon="lucide:users" width="16" class="text-purple-400"></iconify-icon> C4 — Travailler en mode projet</span>
+                        <span class="text-zinc-400">Kanban, GitHub Projects • PPE City Event, PPE 3</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 p-4 hover:bg-white/5 transition-colors">
+                        <span class="flex items-center gap-2"><iconify-icon icon="lucide:rocket" width="16" class="text-purple-400"></iconify-icon> C5 — Mettre à disposition un service</span>
+                        <span class="text-zinc-400">Tests, déploiement • TP Bibliothèque C#, TP Librairie, TP Musique</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 p-4 hover:bg-white/5 transition-colors">
+                        <span class="flex items-center gap-2"><iconify-icon icon="lucide:graduation-cap" width="16" class="text-purple-400"></iconify-icon> C6 — Développement professionnel</span>
+                        <span class="text-zinc-400">Veille IA (Claude Code), formations autonomes n8n/LLM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-sm text-purple-400 font-medium mb-2">CONTACT</h2>
+            <h3 class="text-3xl font-bold mb-8">Me contacter</h3>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="mailto:contact.tamyme@pm.me" class="flex flex-col items-center p-6 glass-card rounded-xl text-center group">
+                    <iconify-icon icon="lucide:mail" width="32" class="text-purple-400 mb-3 group-hover:scale-110 transition-transform"></iconify-icon>
+                    <span class="font-medium">Email</span>
+                    <span class="text-sm text-zinc-400">contact.tamyme@pm.me</span>
+                </a>
+                <a href="tel:0768576174" class="flex flex-col items-center p-6 glass-card rounded-xl text-center group">
+                    <iconify-icon icon="lucide:phone" width="32" class="text-purple-400 mb-3 group-hover:scale-110 transition-transform"></iconify-icon>
+                    <span class="font-medium">Téléphone</span>
+                    <span class="text-sm text-zinc-400">07 68 57 61 74</span>
+                </a>
+                <a href="https://linkedin.com/in/tamyme" target="_blank" class="flex flex-col items-center p-6 glass-card rounded-xl text-center group">
+                    <iconify-icon icon="mdi:linkedin" width="32" class="text-purple-400 mb-3 group-hover:scale-110 transition-transform"></iconify-icon>
+                    <span class="font-medium">LinkedIn</span>
+                    <span class="text-sm text-zinc-400">linkedin.com/in/tamyme</span>
+                </a>
+                <a href="https://github.com/tamyme" target="_blank" class="flex flex-col items-center p-6 glass-card rounded-xl text-center group">
+                    <iconify-icon icon="mdi:github" width="32" class="text-purple-400 mb-3 group-hover:scale-110 transition-transform"></iconify-icon>
+                    <span class="font-medium">GitHub</span>
+                    <span class="text-sm text-zinc-400">github.com/tamyme</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-white/5">
+        <div class="max-w-6xl mx-auto text-center text-sm text-zinc-500">
+            Portfolio BTS SIO SLAM — Tamyme KHERRADJ — Session 2026
+        </div>
+    </footer>
+
+</body>
+</html>

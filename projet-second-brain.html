@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Second Brain / AIOS - Portfolio BTS SIO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+
+        /* LED Line Effect - Centered - Background */
+        .led-line {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, transparent 0%, rgba(168, 85, 247, 0.5) 10%, rgba(168, 85, 247, 0.9) 30%, rgba(192, 132, 252, 1) 50%, rgba(168, 85, 247, 0.9) 70%, rgba(168, 85, 247, 0.5) 90%, transparent 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .led-line::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 0;
+            bottom: 0;
+            width: 33px;
+            background: linear-gradient(180deg, transparent 0%, rgba(168, 85, 247, 0.15) 10%, rgba(168, 85, 247, 0.4) 30%, rgba(192, 132, 252, 0.6) 50%, rgba(168, 85, 247, 0.4) 70%, rgba(168, 85, 247, 0.15) 90%, transparent 100%);
+            filter: blur(12px);
+        }
+        .led-line::after {
+            content: '';
+            position: absolute;
+            left: -50px;
+            top: 0;
+            bottom: 0;
+            width: 103px;
+            background: linear-gradient(180deg, transparent 0%, rgba(168, 85, 247, 0.08) 15%, rgba(168, 85, 247, 0.2) 40%, rgba(192, 132, 252, 0.25) 50%, rgba(168, 85, 247, 0.2) 60%, rgba(168, 85, 247, 0.08) 85%, transparent 100%);
+            filter: blur(30px);
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+        .glass-card-highlight {
+            background: rgba(168, 85, 247, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        /* Background Gradient */
+        .bg-gradient-radial {
+            background: radial-gradient(ellipse at 50% 0%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+                        radial-gradient(ellipse at 20% 80%, rgba(192, 132, 252, 0.08) 0%, transparent 40%);
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 bg-gradient-radial text-white min-h-screen">
+
+    <!-- LED Line -->
+    <div class="led-line hidden lg:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-white font-semibold text-lg hover:opacity-80 transition-opacity">
+                <div class="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center text-sm font-bold">T</div>
+                Portfolio
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm">
+                <a href="index.html#about" class="text-zinc-400 hover:text-white transition-colors">Profil</a>
+                <a href="index.html#skills" class="text-zinc-400 hover:text-white transition-colors">Compétences</a>
+                <a href="index.html#stages" class="text-zinc-400 hover:text-white transition-colors">Stages</a>
+                <a href="index.html#projects" class="text-white">Projets</a>
+                <a href="index.html#veille" class="text-zinc-400 hover:text-white transition-colors">Veille</a>
+            </div>
+            <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs font-medium border border-purple-500/30">Projet personnel</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-28 pb-20 px-6">
+        <div class="max-w-4xl mx-auto">
+
+            <!-- Hero -->
+            <section class="mb-10 animate-fade-in">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-16 h-16 bg-purple-600 rounded-2xl flex items-center justify-center">
+                        <iconify-icon icon="lucide:brain-circuit" width="32" class="text-white"></iconify-icon>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold text-white">Second Brain / AIOS</h1>
+                        <p class="text-zinc-400">Agent Operating System — Productivité IA</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs border border-purple-500/30">Claude Code</span>
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs border border-purple-500/30">Obsidian</span>
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs border border-purple-500/30">Knowledge Graph</span>
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs border border-purple-500/30">Bash/Shell</span>
+                    <span class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-full text-xs border border-purple-500/30">Markdown</span>
+                </div>
+            </section>
+
+            <!-- Concept -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-yellow-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="lucide:lightbulb" width="20" class="text-yellow-400"></iconify-icon>
+                    </div>
+                    Le concept
+                </h2>
+                <p class="text-zinc-300 leading-relaxed mb-4">
+                    <strong class="text-white">AIOS (Agent Operating System)</strong> est mon système de "2ème cerveau" qui combine l'intelligence artificielle de Claude Code avec la gestion de connaissances d'Obsidian.
+                </p>
+                <p class="text-zinc-300 leading-relaxed">
+                    L'idée : créer un assistant IA qui me connaît, se souvient de mes préférences, et peut naviguer dans toutes mes connaissances accumulées. Un système qui apprend et s'améliore au fil du temps.
+                </p>
+            </section>
+
+            <!-- Architecture -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in" style="animation-delay: 0.1s;">
+                <h2 class="text-xl font-semibold mb-6 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="lucide:layers" width="20" class="text-purple-400"></iconify-icon>
+                    </div>
+                    Architecture du système
+                </h2>
+
+                <!-- Screenshot Obsidian -->
+                <div class="mb-6">
+                    <img src="images/second-brain-obsidian.png" alt="AIOS - Obsidian avec Knowledge Graph HORIZON-Brain" class="w-full rounded-lg border border-white/10">
+                    <p class="text-center text-sm text-zinc-500 mt-3">Obsidian avec le vault HORIZON-Brain et le Knowledge Graph</p>
+                </div>
+
+                <!-- Screenshot Claude Code -->
+                <div class="mb-8">
+                    <img src="images/claude-code-workspace.png" alt="Claude Code Workspace en action" class="w-full rounded-lg border border-white/10">
+                    <p class="text-center text-sm text-zinc-500 mt-3">Claude Code en action : création de présentations avec les outils MCP</p>
+                </div>
+
+                <!-- 4 composants -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <!-- Claude Code -->
+                    <div class="glass-card-highlight rounded-xl p-5 hover:border-purple-500/50 transition-colors">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                                <iconify-icon icon="simple-icons:anthropic" width="20" class="text-purple-400"></iconify-icon>
+                            </div>
+                            <div>
+                                <strong class="text-white font-medium">Claude Code</strong>
+                                <p class="text-xs text-zinc-500">Assistant IA principal</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-2 text-sm text-zinc-400">
+                            <li class="flex gap-2"><iconify-icon icon="lucide:terminal" width="14" class="text-purple-400 mt-1"></iconify-icon>Workspace structuré avec CLAUDE.md</li>
+                            <li class="flex gap-2"><iconify-icon icon="lucide:command" width="14" class="text-purple-400 mt-1"></iconify-icon>Commandes personnalisées (/prime, /create-plan...)</li>
+                            <li class="flex gap-2"><iconify-icon icon="lucide:puzzle" width="14" class="text-purple-400 mt-1"></iconify-icon>Skills spécialisés (PDF, PPTX, LinkedIn...)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Dream -->
+                    <div class="glass-card rounded-xl p-5 border-violet-500/30 hover:border-violet-500/50 transition-colors">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-violet-500/20 rounded-lg flex items-center justify-center">
+                                <iconify-icon icon="lucide:moon" width="20" class="text-violet-400"></iconify-icon>
+                            </div>
+                            <div>
+                                <strong class="text-white font-medium">Dream</strong>
+                                <p class="text-xs text-zinc-500">Mémoire persistante</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-2 text-sm text-zinc-400">
+                            <li class="flex gap-2"><iconify-icon icon="lucide:brain" width="14" class="text-violet-400 mt-1"></iconify-icon>Consolidation automatique toutes les 24h</li>
+                            <li class="flex gap-2"><iconify-icon icon="lucide:history" width="14" class="text-violet-400 mt-1"></iconify-icon>Détection des corrections et préférences</li>
+                            <li class="flex gap-2"><iconify-icon icon="lucide:save" width="14" class="text-violet-400 mt-1"></iconify-icon>Sauvegarde dans fichiers mémoire</li>
+                        </ul>
+                    </div>
+
+                    <!-- Graphify -->
+                    <div class="glass-card rounded-xl p-5 border-fuchsia-500/30 hover:border-fuchsia-500/50 transition-colors">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-fuchsia-500/20 rounded-lg flex items-center justify-center">
+                                <iconify-icon icon="lucide:git-graph" width="20" class="text-fuchsia-400"></iconify-icon>
+                            </div>
+                            <div>
+                                <strong class="text-white font-medium">Graphify</strong>
+                                <p class="text-xs text-zinc-500">Knowledge Graph</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-2 text-sm text-zinc-400">
+                            <li class="flex gap-2"><iconify-icon icon="lucide:file-search" width="14" class="text-fuchsia-400 mt-1"></iconify-icon>Extraction automatique depuis fichiers</li>
+                            <li class="flex gap-2"><iconify-icon icon="lucide:network" width="14" class="text-fuchsia-400 mt-1"></iconify-icon>Détection de communautés (clustering)</li>
+                            <li class="flex gap-2"><iconify-icon icon="lucide:share-2" width="14" class="text-fuchsia-400 mt-1"></iconify-icon>Export HTML interactif + Obsidian</li>
+                        </ul>
+                    </div>
+
+                    <!-- Obsidian -->
+                    <div class="glass-card rounded-xl p-5 border-purple-500/30 hover:border-purple-500/50 transition-colors">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                                <iconify-icon icon="simple-icons:obsidian" width="20" class="text-purple-400"></iconify-icon>
+                            </div>
+                            <div>
+                                <strong class="text-white font-medium">Obsidian</strong>
+                                <p class="text-xs text-zinc-500">PKM & Notes</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-2 text-sm text-zinc-400">
+                            <li class="flex gap-2"><iconify-icon icon="lucide:link" width="14" class="text-purple-400 mt-1"></iconify-icon>Backlinks bidirectionnels</li>
+                            <li class="flex gap-2"><iconify-icon icon="lucide:folder-tree" width="14" class="text-purple-400 mt-1"></iconify-icon>Organisation en vaults</li>
+                            <li class="flex gap-2"><iconify-icon icon="lucide:eye" width="14" class="text-purple-400 mt-1"></iconify-icon>Vue graphe des connexions</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workflow -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in" style="animation-delay: 0.2s;">
+                <h2 class="text-xl font-semibold mb-6 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="lucide:workflow" width="20" class="text-purple-400"></iconify-icon>
+                    </div>
+                    Comment ça fonctionne
+                </h2>
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-purple-400 font-semibold text-sm">1</span>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-white mb-1">Initialisation avec /prime</h3>
+                            <p class="text-sm text-zinc-400">Claude charge le contexte du workspace : fichiers de contexte, mémoire Dream, état du pipeline. En 1 commande, il sait tout.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 rounded-full bg-violet-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-violet-400 font-semibold text-sm">2</span>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-white mb-1">Travail assisté</h3>
+                            <p class="text-sm text-zinc-400">Claude aide sur les tâches business : rédaction, prospection LinkedIn, audits clients, création de présentations. Skills spécialisés pour chaque besoin.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 rounded-full bg-fuchsia-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-fuchsia-400 font-semibold text-sm">3</span>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-white mb-1">Consolidation mémoire (Dream)</h3>
+                            <p class="text-sm text-zinc-400">Toutes les 24h, le système analyse les sessions passées et extrait les apprentissages : corrections, préférences, patterns. Mémoire persistante.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-purple-400 font-semibold text-sm">4</span>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-white mb-1">Knowledge Graph (Graphify)</h3>
+                            <p class="text-sm text-zinc-400">Le contenu du workspace est transformé en graphe navigable. Export vers Obsidian pour une vue visuelle des connexions entre concepts.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Commandes -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in" style="animation-delay: 0.3s;">
+                <h2 class="text-xl font-semibold mb-6 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="lucide:terminal" width="20" class="text-green-400"></iconify-icon>
+                    </div>
+                    Commandes principales
+                </h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-white/10">
+                                <th class="text-left py-3 px-4 text-zinc-400 font-medium">Commande</th>
+                                <th class="text-left py-3 px-4 text-zinc-400 font-medium">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-zinc-300">
+                            <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                <td class="py-3 px-4"><code class="text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded">/prime</code></td>
+                                <td class="py-3 px-4">Charger le contexte complet et démarrer la session</td>
+                            </tr>
+                            <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                <td class="py-3 px-4"><code class="text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded">/create-plan</code></td>
+                                <td class="py-3 px-4">Planifier un changement ou une nouvelle fonctionnalité</td>
+                            </tr>
+                            <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                <td class="py-3 px-4"><code class="text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded">/implement</code></td>
+                                <td class="py-3 px-4">Exécuter un plan existant</td>
+                            </tr>
+                            <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                <td class="py-3 px-4"><code class="text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded">/graphify</code></td>
+                                <td class="py-3 px-4">Générer le knowledge graph du workspace</td>
+                            </tr>
+                            <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                <td class="py-3 px-4"><code class="text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded">/dream</code></td>
+                                <td class="py-3 px-4">Consolider la mémoire (auto toutes les 24h)</td>
+                            </tr>
+                            <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                <td class="py-3 px-4"><code class="text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded">/daily-brief</code></td>
+                                <td class="py-3 px-4">Brief matinal : pipeline, actions, métriques</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="py-3 px-4"><code class="text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded">/linkedin-post</code></td>
+                                <td class="py-3 px-4">Créer un post LinkedIn optimisé</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Bénéfices -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in" style="animation-delay: 0.4s;">
+                <h2 class="text-xl font-semibold mb-6 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-yellow-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="lucide:sparkles" width="20" class="text-yellow-400"></iconify-icon>
+                    </div>
+                    Bénéfices
+                </h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center p-4">
+                        <div class="w-14 h-14 rounded-xl bg-purple-500/20 flex items-center justify-center mx-auto mb-4">
+                            <iconify-icon icon="lucide:zap" width="28" class="text-purple-400"></iconify-icon>
+                        </div>
+                        <h3 class="font-medium text-white mb-2">Productivité x10</h3>
+                        <p class="text-sm text-zinc-400">Tâches répétitives automatisées, accès instantané au contexte</p>
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="w-14 h-14 rounded-xl bg-violet-500/20 flex items-center justify-center mx-auto mb-4">
+                            <iconify-icon icon="lucide:brain" width="28" class="text-violet-400"></iconify-icon>
+                        </div>
+                        <h3 class="font-medium text-white mb-2">Mémoire infinie</h3>
+                        <p class="text-sm text-zinc-400">L'IA se souvient de tout, même après des semaines</p>
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="w-14 h-14 rounded-xl bg-fuchsia-500/20 flex items-center justify-center mx-auto mb-4">
+                            <iconify-icon icon="lucide:link" width="28" class="text-fuchsia-400"></iconify-icon>
+                        </div>
+                        <h3 class="font-medium text-white mb-2">Connexions cachées</h3>
+                        <p class="text-sm text-zinc-400">Le graphe révèle des liens qu'on n'aurait jamais vus</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compétences BTS -->
+            <section class="glass-card rounded-xl p-8 mb-8 animate-fade-in" style="animation-delay: 0.5s;">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="lucide:award" width="20" class="text-purple-400"></iconify-icon>
+                    </div>
+                    Compétences mobilisées
+                </h2>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-4 py-2 rounded-full text-sm bg-purple-500/20 border border-purple-500/30 text-purple-300">C1 — Gérer le patrimoine informatique</span>
+                    <span class="px-4 py-2 rounded-full text-sm bg-purple-500/20 border border-purple-500/30 text-purple-300">C6 — Développement professionnel</span>
+                </div>
+            </section>
+
+            <!-- Back button -->
+            <div class="text-center animate-fade-in" style="animation-delay: 0.6s;">
+                <a href="index.html#projects" class="inline-flex items-center gap-2 px-6 py-3 glass-card hover:bg-white/5 rounded-lg text-white transition-colors">
+                    <iconify-icon icon="lucide:arrow-left" width="18"></iconify-icon>
+                    Retour aux projets
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-white/5">
+        <div class="max-w-4xl mx-auto text-center text-zinc-500 text-sm">
+            Portfolio BTS SIO SLAM — Tamyme KHERRADJ — Session 2026
+        </div>
+    </footer>
+
+</body>
+</html>
